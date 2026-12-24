@@ -1,0 +1,167 @@
+// 머리말. 운영 화면은 다른 머리말을 쓴다
+export default function Header({ v }) {
+  return (
+    <>
+      {v.r_admin && (
+        <header className="hdr" data-on="true">
+          <div className="wrap">
+            <a href="#rt" className="logo" onClick={v.go_home}>
+              Re:There
+            </a>
+            <strong style={{ fontWeight: '600' }}>운영</strong>
+            <span className="sub" style={{ marginLeft: 'auto' }}>
+              {v.nmT}
+            </span>
+          </div>
+        </header>
+      )}
+      <header className="hdr" data-on={v.scr} data-ad={v.isAd}>
+        <div className="wrap">
+          <a href="#rt" className="logo" onClick={v.go_home} aria-label="Re:There 다시 그곳에. 첫 화면">
+            Re:There
+          </a>
+          <nav className="nav" aria-label="주 메뉴">
+            <a href="#rt" onClick={v.go_map} aria-current={v.c_map}>
+              지도
+            </a>
+            <a href="#rt" onClick={v.go_works} aria-current={v.c_works}>
+              작품
+            </a>
+            <a href="#rt" onClick={v.go_records} aria-current={v.c_rec}>
+              내 기록
+            </a>
+          </nav>
+          <div className="hdr-r">
+            {v.notHome && (
+              <a href="#rt" className="hs" onClick={v.go_search} aria-label="작품이나 장소 찾기">
+                <svg
+                  width="19"
+                  height="19"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M11 18.200a7.200 7.200 0 1 0 0-14.400 7.200 7.200 0 0 0 0 14.400M16.300 16.300 20.500 20.500" />
+                </svg>
+                <span>작품이나 장소 찾기</span>
+              </a>
+            )}
+            {v.user && (
+              <a href="#rt" className="ib bel" onClick={v.go_noti} aria-label={v.bellL} style={{ color: '#282D5C' }}>
+                <svg
+                  width="21"
+                  height="21"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M6 16.500V10.800a6 6 0 0 1 12 0v5.700l1.500 1.800h-15ZM10 20.800h4" />
+                </svg>
+                {v.ntNew && <i />}
+              </a>
+            )}
+            {v.guest && (
+              <button className="btn sec2 lgn" style={{ fontSize: '15px' }} onClick={v.openLogin}>
+                <svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.800"
+                  strokeLinecap="round"
+                  aria-hidden="true"
+                >
+                  <circle cx="12" cy="8" r="4" />
+                  <path d="M4.500 20.500c.8-4 3.700-6 7.500-6s6.700 2 7.500 6" />
+                </svg>
+                로그인
+              </button>
+            )}
+            {v.user && (
+              <a
+                href="#rt"
+                className="btn sec2 lgn"
+                onClick={v.go_me}
+                aria-current={v.c_me}
+                style={{ fontSize: '15px' }}
+              >
+                <svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.800"
+                  strokeLinecap="round"
+                  aria-hidden="true"
+                >
+                  <circle cx="12" cy="8" r="4" />
+                  <path d="M4.500 20.500c.8-4 3.700-6 7.500-6s6.700 2 7.500 6" />
+                </svg>
+                {v.nmT}
+              </a>
+            )}
+            <button className="ib burger" onClick={v.togMenu} aria-expanded={v.menu} aria-label={v.burgerL}>
+              <svg
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.8"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M4 7h16M4 12h16M4 17h16" />
+              </svg>
+            </button>
+          </div>
+        </div>
+        {v.menu && (
+          <nav className="mnav" aria-label="메뉴">
+            <a href="#rt" onClick={v.go_map} aria-current={v.c_map}>
+              지도
+            </a>
+            <a href="#rt" onClick={v.go_works} aria-current={v.c_works}>
+              작품
+            </a>
+            <a href="#rt" onClick={v.go_records} aria-current={v.c_rec}>
+              내 기록
+            </a>
+            <a href="#rt" onClick={v.go_search}>
+              찾기
+            </a>
+            <a href="#rt" onClick={v.go_request}>
+              촬영지 찾기 요청
+            </a>
+            {v.guest && (
+              <button className="btn pri" style={{ width: '100%', marginTop: '18px' }} onClick={v.openLogin}>
+                로그인
+              </button>
+            )}
+            {v.user && (
+              <>
+                <a href="#rt" onClick={v.go_me} aria-current={v.c_me}>
+                  내 정보
+                </a>
+                <button className="btn sec2" style={{ width: '100%', marginTop: '18px' }} onClick={v.logout}>
+                  로그아웃
+                </button>
+              </>
+            )}
+          </nav>
+        )}
+      </header>
+    </>
+  );
+}
