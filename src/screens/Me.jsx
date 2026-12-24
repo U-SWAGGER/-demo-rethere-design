@@ -139,13 +139,13 @@ export default function Me({ v }) {
               </button>
             </form>
             {v.frErr && (
-              <p role="alert" style={{ marginTop: '10px', fontSize: '15px', fontWeight: '600', color: '#9A3B2E' }}>
+              <p role="alert" style={{ marginTop: '10px', fontSize: '15px', fontWeight: '600', color: '#ad2a1d' }}>
                 코드 여섯 자리를 모두 적어 주세요.
               </p>
             )}
           </section>
         </div>
-        <button className="txt" style={{ marginTop: '28px', fontSize: '15px', color: '#5D6080' }} onClick={v.openQuit}>
+        <button className="txt" style={{ marginTop: '28px', fontSize: '15px', color: '#6d6860' }} onClick={v.openQuit}>
           회원 탈퇴
         </button>
       </section>

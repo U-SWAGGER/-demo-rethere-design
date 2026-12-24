@@ -11,6 +11,14 @@ import observatory from '../assets/observatory.jpg';
 import seondol from '../assets/seondol.jpg';
 import cheongnyeongpo from '../assets/cheongnyeongpo.jpg';
 import gone from '../assets/gone.jpg';
+// 장소 상세 시안 이미지에서 잘라 낸 예시 사진. 원본 사진이 생기면 바꾼다
+import dabangFront from '../assets/dabang-front.webp';
+import dabangStreet from '../assets/dabang-street.webp';
+import dabangRoom from '../assets/dabang-room.webp';
+import dabangMap from '../assets/dabang-map.webp';
+import cheongPhoto from '../assets/cheong-photo.webp';
+import byeolPhoto from '../assets/byeol-photo.webp';
+import seondolPhoto from '../assets/seondol-photo.webp';
 
 const url = (src) => `url(${src})`;
 
@@ -27,4 +35,11 @@ export const IM = {
   seondol: url(seondol),
   cheong: url(cheongnyeongpo),
   gone: url(gone),
+  dabangFront: url(dabangFront),
+  dabangStreet: url(dabangStreet),
+  dabangRoom: url(dabangRoom),
+  dabangMap: url(dabangMap),
+  cheongPhoto: url(cheongPhoto),
+  byeolPhoto: url(byeolPhoto),
+  seondolPhoto: url(seondolPhoto),
 };

@@ -9,7 +9,7 @@ export default function MapView({ v }) {
       </h1>
       <div className="mapg">
         <div className="mlist" data-v={v.mv}>
-          <div style={{ padding: '20px 20px 14px', borderBottom: '1px solid #E2DAE4' }}>
+          <div style={{ padding: '20px 20px 14px', borderBottom: '1px solid #d9d2c6' }}>
             <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0,1fr) 104px', gap: '8px' }}>
               <input
                 className="fld"
@@ -88,7 +88,7 @@ export default function MapView({ v }) {
                     <span className="pill">
                       {p.ok && (
                         <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
-                          <circle cx="9" cy="9" r="8.500" fill="#323870" />
+                          <circle cx="9" cy="9" r="8.500" fill="#309543" />
                           <path
                             d="M5.300 9.300 7.900 11.800 12.700 6.600"
                             fill="none"
@@ -105,7 +105,7 @@ export default function MapView({ v }) {
                           height="18"
                           viewBox="0 0 18 18"
                           fill="none"
-                          stroke="#5D6080"
+                          stroke="#6d6860"
                           strokeWidth="1.600"
                           strokeLinecap="round"
                           aria-hidden="true"
@@ -120,7 +120,7 @@ export default function MapView({ v }) {
                           height="18"
                           viewBox="0 0 18 18"
                           fill="none"
-                          stroke="#5D6080"
+                          stroke="#6d6860"
                           strokeWidth="1.600"
                           aria-hidden="true"
                         >
@@ -154,8 +154,8 @@ export default function MapView({ v }) {
         </div>
         <div className="mp mm" data-v={v.mv} ref={v.boxRef} style={{ height: '100%', borderRadius: '0' }}>
           <svg viewBox={v.m.vb} preserveAspectRatio="xMidYMid slice" role="img" aria-label="촬영지 위치 지도">
-            <path d={KOREA_PATH} fill="#DCDCE6" />
-            <path d={KOREA_PATH_2} fill="#FBF8F6" stroke="#CBC5D6" strokeWidth={v.m.sw} strokeLinejoin="round" />
+            <path d={KOREA_PATH} fill="#e3dfd6" />
+            <path d={KOREA_PATH_2} fill="#faf7f1" stroke="#c9c2b7" strokeWidth={v.m.sw} strokeLinejoin="round" />
           </svg>
           {v.m.pins.map((n, idx) => (
             <button
@@ -229,7 +229,7 @@ export default function MapView({ v }) {
                     <span className="pill">
                       {v.sel.ok && (
                         <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
-                          <circle cx="9" cy="9" r="8.500" fill="#323870" />
+                          <circle cx="9" cy="9" r="8.500" fill="#309543" />
                           <path
                             d="M5.300 9.300 7.900 11.800 12.700 6.600"
                             fill="none"
@@ -246,7 +246,7 @@ export default function MapView({ v }) {
                           height="18"
                           viewBox="0 0 18 18"
                           fill="none"
-                          stroke="#5D6080"
+                          stroke="#6d6860"
                           strokeWidth="1.600"
                           strokeLinecap="round"
                           aria-hidden="true"
@@ -261,7 +261,7 @@ export default function MapView({ v }) {
                           height="18"
                           viewBox="0 0 18 18"
                           fill="none"
-                          stroke="#5D6080"
+                          stroke="#6d6860"
                           strokeWidth="1.600"
                           aria-hidden="true"
                         >

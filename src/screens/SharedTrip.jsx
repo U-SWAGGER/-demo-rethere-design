@@ -54,7 +54,7 @@ export default function SharedTrip({ v }) {
                                   <span className="pill">
                                     {x.ok && (
                                       <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
-                                        <circle cx="9" cy="9" r="8.500" fill="#323870" />
+                                        <circle cx="9" cy="9" r="8.500" fill="#309543" />
                                         <path
                                           d="M5.300 9.300 7.900 11.800 12.700 6.600"
                                           fill="none"
@@ -71,7 +71,7 @@ export default function SharedTrip({ v }) {
                                         height="18"
                                         viewBox="0 0 18 18"
                                         fill="none"
-                                        stroke="#5D6080"
+                                        stroke="#6d6860"
                                         strokeWidth="1.600"
                                         strokeLinecap="round"
                                         aria-hidden="true"
@@ -86,7 +86,7 @@ export default function SharedTrip({ v }) {
                                         height="18"
                                         viewBox="0 0 18 18"
                                         fill="none"
-                                        stroke="#5D6080"
+                                        stroke="#6d6860"
                                         strokeWidth="1.600"
                                         aria-hidden="true"
                                       >
@@ -132,7 +132,7 @@ export default function SharedTrip({ v }) {
                   <polyline
                     points={v.rm.pts}
                     fill="none"
-                    stroke="#A9A3CC"
+                    stroke="#cf3425"
                     strokeWidth="2"
                     strokeDasharray="6 6"
                     vectorEffect="non-scaling-stroke"

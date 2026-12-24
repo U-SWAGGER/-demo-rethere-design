@@ -72,7 +72,7 @@ export default function Admin({ v }) {
                     </div>
                   </div>
                   {v.afErr && (
-                    <p role="alert" style={{ marginTop: '14px', fontWeight: '600', color: '#9A3B2E' }}>
+                    <p role="alert" style={{ marginTop: '14px', fontWeight: '600', color: '#ad2a1d' }}>
                       {v.afErrT}
                     </p>
                   )}
@@ -88,7 +88,7 @@ export default function Admin({ v }) {
               )}
               {v.ad_chg && (
                 <>
-                  <dl className="dl" style={{ borderTop: '1px solid #E2DAE4' }}>
+                  <dl className="dl" style={{ borderTop: '1px solid #d9d2c6' }}>
                     <dt>지금 상태</dt>
                     <dd>{v.ad.now}</dd>
                     <dt>들어온 응답</dt>

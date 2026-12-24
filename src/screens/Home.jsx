@@ -1,40 +1,18 @@
-import heroBooks from '../assets/hero-books.webp';
-import heroSky from '../assets/hero-sky.webp';
+import WorkCard from '../components/WorkCard.jsx';
 import mapPin from '../assets/map-pin.webp';
 
 // 로그인 후 홈
 export default function Home({ v }) {
   return (
-    <>
-      <section className="hx">
-        <div className="sky" aria-hidden="true" style={{ backgroundImage: `url(${heroSky})` }}></div>
-        <div className="flr" aria-hidden="true"></div>
-        <div className="art" style={{ backgroundImage: `url(${heroBooks})` }}>
-          <a
-            href="#rt"
-            onClick={v.b1.open}
-            aria-label={`${v.b1.t} 촬영지 보기`}
-            style={{ left: '27.04%', top: '41.38%', width: '13.04%', height: '43.10%' }}
-          ></a>
-          <a
-            href="#rt"
-            onClick={v.b2.open}
-            aria-label={`${v.b2.t} 촬영지 보기`}
-            style={{ left: '40.43%', top: '32.76%', width: '17.83%', height: '51.72%' }}
-          ></a>
-          <a
-            href="#rt"
-            onClick={v.b3.open}
-            aria-label={`${v.b3.t} 촬영지 보기`}
-            style={{ left: '58.43%', top: '40.34%', width: '14.96%', height: '44.14%' }}
-          ></a>
-        </div>
-        <div className="wrap">
+    <div className="hm">
+      <section className="wrap hm-top">
+        <div>
+          <p className="pl-kick">SCENE → PLACE</p>
           <h1>
             다시
             <br /> 그곳에
           </h1>
-          <p className="ld_">
+          <p className="pl-lead">
             다시 보고 싶은 드라마와 영화,
             <br />그 장소는 지금 어떤 모습일까요?
           </p>
@@ -134,6 +112,38 @@ export default function Home({ v }) {
             </div>
           </div>
         </div>
+        <div>
+          <figure className="pl-hero">
+            <i />
+            <i />
+            <i />
+            <i />
+            <span className="pl-tag">PLACE / NOW</span>
+            <a
+              href="#rt"
+              className="pl-photo"
+              onClick={v.b1.open}
+              aria-label={`${v.b1.t} 촬영지 보기`}
+              style={{ backgroundImage: v.b1.photo }}
+            />
+            <figcaption>
+              {v.b1.t} · {v.b1.y} → {v.tn_.name}
+            </figcaption>
+          </figure>
+          <div className="hm-picks">
+            {[v.b2, v.b3].map((w) => (
+              <a key={w.t} href="#rt" onClick={w.open} aria-label={`${w.t} 촬영지 보기`}>
+                <span style={{ backgroundImage: w.photo, backgroundPosition: w.pos }} />
+                <span>
+                  <b>{w.t}</b>
+                  <small>
+                    {w.k} · {w.y}
+                  </small>
+                </span>
+              </a>
+            ))}
+          </div>
+        </div>
       </section>
       <section className="wrap sec" style={{ paddingTop: '36px' }}>
         <div className="head">
@@ -158,35 +168,9 @@ export default function Home({ v }) {
             </svg>
           </a>
         </div>
-        <div className="w4">
-          {v.w4.map((w, idx) => (
-            <article key={idx} className="ph" style={{ backgroundImage: w.bg, backgroundPosition: w.pos }}>
-              <div>
-                <span className="dotb">
-                  <svg
-                    width="18"
-                    height="18"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1.8"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path d="M12 21c-4.600-5.200-6.800-8.500-6.800-11.300a6.800 6.800 0 0 1 13.600 0C18.800 12.500 16.600 15.800 12 21M12 12a2.400 2.400 0 1 0 0-4.800 2.400 2.400 0 0 0 0 4.800" />
-                  </svg>
-                </span>
-                <h3 style={{ fontWeight: '400', minWidth: '0' }}>
-                  <a href="#rt" onClick={w.open}>
-                    {w.t}
-                  </a>
-                  <span className="cap" style={{ display: 'block', color: '#fff' }}>
-                    {w.y}
-                  </span>
-                </h3>
-              </div>
-            </article>
+        <div className="g4">
+          {v.w4.map((w) => (
+            <WorkCard key={w.t} w={w} />
           ))}
         </div>
       </section>
@@ -215,7 +199,7 @@ export default function Home({ v }) {
         </div>
         <div className="now">
           <article className="box fea card">
-            <div className="pt" style={{ backgroundImage: v.tn_.bg, backgroundPosition: '50% 78%' }}>
+            <div className="pt" style={{ backgroundImage: v.tn_.photo, backgroundPosition: v.tn_.photoPos }}>
               <span className="loc">
                 <svg
                   width="17"
@@ -302,7 +286,7 @@ export default function Home({ v }) {
                   <span className="pill">
                     {p.ok && (
                       <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
-                        <circle cx="9" cy="9" r="8.500" fill="#323870" />
+                        <circle cx="9" cy="9" r="8.500" fill="#309543" />
                         <path
                           d="M5.300 9.300 7.900 11.800 12.700 6.600"
                           fill="none"
@@ -319,7 +303,7 @@ export default function Home({ v }) {
                         height="18"
                         viewBox="0 0 18 18"
                         fill="none"
-                        stroke="#5D6080"
+                        stroke="#6d6860"
                         strokeWidth="1.600"
                         strokeLinecap="round"
                         aria-hidden="true"
@@ -334,7 +318,7 @@ export default function Home({ v }) {
                         height="18"
                         viewBox="0 0 18 18"
                         fill="none"
-                        stroke="#5D6080"
+                        stroke="#6d6860"
                         strokeWidth="1.600"
                         aria-hidden="true"
                       >
@@ -376,6 +360,6 @@ export default function Home({ v }) {
           </a>
         </div>
       </section>
-    </>
+    </div>
   );
 }

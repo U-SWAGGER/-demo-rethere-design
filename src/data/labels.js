@@ -10,9 +10,3 @@ export const AT = {
 };
 export const VOTE = { ok: '그대로예요', chg: '달라졌어요', gone: '없어졌어요', loc: '위치가 잘못됐어요', etc: '기타' };
 export const TAGS = ['찾아가기 쉬워요', '주차가 편해요', '사진 찍기 좋아요', '분위기가 좋아요'];
-export const TONE = [
-  ['#323870', '#FFFFFF'],
-  ['#DAD3E3', '#282D5C'],
-  ['#5F5C8C', '#FFFFFF'],
-  ['#ECE4DC', '#282D5C'],
-];

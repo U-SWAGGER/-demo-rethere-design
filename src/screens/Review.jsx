@@ -71,7 +71,7 @@ export default function Review({ v }) {
                       <path
                         d="M12 3.200 14.700 8.900 20.900 9.700 16.400 14 17.500 20.200 12 17.200 6.500 20.200 7.600 14 3.100 9.700 9.300 8.900Z"
                         fill="currentColor"
-                        stroke="#323870"
+                        stroke="#cf3425"
                         strokeWidth="1.400"
                         strokeLinejoin="round"
                       />
@@ -131,7 +131,7 @@ export default function Review({ v }) {
                       width: '104px',
                       height: '78px',
                       borderRadius: '10px',
-                      background: '#E3DEEE',
+                      background: '#e8e1d5',
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'center',
@@ -164,7 +164,7 @@ export default function Review({ v }) {
             </fieldset>
             <div>
               {v.warn && (
-                <p role="alert" style={{ marginBottom: '12px', fontWeight: '600', color: '#9A3B2E' }}>
+                <p role="alert" style={{ marginBottom: '12px', fontWeight: '600', color: '#ad2a1d' }}>
                   {v.miss}
                 </p>
               )}
@@ -199,7 +199,7 @@ export default function Review({ v }) {
                 <span className="pill">
                   {v.p.ok && (
                     <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
-                      <circle cx="9" cy="9" r="8.500" fill="#323870" />
+                      <circle cx="9" cy="9" r="8.500" fill="#309543" />
                       <path
                         d="M5.300 9.300 7.900 11.800 12.700 6.600"
                         fill="none"
@@ -216,7 +216,7 @@ export default function Review({ v }) {
                       height="18"
                       viewBox="0 0 18 18"
                       fill="none"
-                      stroke="#5D6080"
+                      stroke="#6d6860"
                       strokeWidth="1.600"
                       strokeLinecap="round"
                       aria-hidden="true"
@@ -231,7 +231,7 @@ export default function Review({ v }) {
                       height="18"
                       viewBox="0 0 18 18"
                       fill="none"
-                      stroke="#5D6080"
+                      stroke="#6d6860"
                       strokeWidth="1.600"
                       aria-hidden="true"
                     >

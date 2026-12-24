@@ -71,7 +71,7 @@ export default function Help({ v }) {
                 onChange={v.setHpt}
               ></textarea>
               {v.hpErr && (
-                <p role="alert" style={{ marginTop: '10px', fontSize: '15px', fontWeight: '600', color: '#9A3B2E' }}>
+                <p role="alert" style={{ marginTop: '10px', fontSize: '15px', fontWeight: '600', color: '#ad2a1d' }}>
                   {v.hpErrT}
                 </p>
               )}

@@ -74,7 +74,7 @@ export default function TripForm({ v }) {
                 </div>
               </div>
               {v.nwErr && (
-                <p role="alert" style={{ fontWeight: '600', color: '#9A3B2E' }}>
+                <p role="alert" style={{ fontWeight: '600', color: '#ad2a1d' }}>
                   {v.nwErrT}
                 </p>
               )}

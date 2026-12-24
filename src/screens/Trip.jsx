@@ -110,7 +110,7 @@ export default function Trip({ v }) {
                                       <span className="pill">
                                         {x.ok && (
                                           <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
-                                            <circle cx="9" cy="9" r="8.500" fill="#323870" />
+                                            <circle cx="9" cy="9" r="8.500" fill="#309543" />
                                             <path
                                               d="M5.300 9.300 7.900 11.800 12.700 6.600"
                                               fill="none"
@@ -127,7 +127,7 @@ export default function Trip({ v }) {
                                             height="18"
                                             viewBox="0 0 18 18"
                                             fill="none"
-                                            stroke="#5D6080"
+                                            stroke="#6d6860"
                                             strokeWidth="1.600"
                                             strokeLinecap="round"
                                             aria-hidden="true"
@@ -142,7 +142,7 @@ export default function Trip({ v }) {
                                             height="18"
                                             viewBox="0 0 18 18"
                                             fill="none"
-                                            stroke="#5D6080"
+                                            stroke="#6d6860"
                                             strokeWidth="1.600"
                                             aria-hidden="true"
                                           >
@@ -298,7 +298,7 @@ export default function Trip({ v }) {
                         </div>
                       )}
                       {v.paErr && (
-                        <p role="alert" style={{ fontSize: '15px', fontWeight: '600', color: '#9A3B2E' }}>
+                        <p role="alert" style={{ fontSize: '15px', fontWeight: '600', color: '#ad2a1d' }}>
                           할 일이나 장소를 적어 주세요.
                         </p>
                       )}
@@ -353,7 +353,7 @@ export default function Trip({ v }) {
                     <polyline
                       points={v.rm.pts}
                       fill="none"
-                      stroke="#A9A3CC"
+                      stroke="#cf3425"
                       strokeWidth="2"
                       strokeDasharray="6 6"
                       vectorEffect="non-scaling-stroke"
@@ -566,7 +566,7 @@ export default function Trip({ v }) {
                   </button>
                 </div>
                 {v.xErr && (
-                  <p role="alert" style={{ marginTop: '10px', fontSize: '15px', fontWeight: '600', color: '#9A3B2E' }}>
+                  <p role="alert" style={{ marginTop: '10px', fontSize: '15px', fontWeight: '600', color: '#ad2a1d' }}>
                     {v.xErrT}
                   </p>
                 )}
@@ -761,7 +761,7 @@ export default function Trip({ v }) {
                             </div>
                           </div>
                           {v.xeErr && (
-                            <p role="alert" style={{ fontSize: '15px', fontWeight: '600', color: '#9A3B2E' }}>
+                            <p role="alert" style={{ fontSize: '15px', fontWeight: '600', color: '#ad2a1d' }}>
                               {v.xeErrT}
                             </p>
                           )}

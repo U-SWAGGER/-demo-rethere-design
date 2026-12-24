@@ -49,7 +49,7 @@ export default function Request({ v }) {
                   <input id="q4" className="fld" value={v.req.l} onChange={v.setRl} placeholder="https://" />
                 </div>
                 {v.bad && (
-                  <p role="alert" style={{ fontWeight: '600', color: '#9A3B2E' }}>
+                  <p role="alert" style={{ fontWeight: '600', color: '#ad2a1d' }}>
                     작품 이름과 기억나는 장면을 적어 주세요.
                   </p>
                 )}
@@ -65,7 +65,7 @@ export default function Request({ v }) {
               <h2 className="h3">이렇게 찾아요</h2>
               <ol style={{ marginTop: '10px' }}>
                 <li className="lrow" style={{ minHeight: '76px', alignItems: 'flex-start', padding: '14px 0' }}>
-                  <span style={{ width: '24px', flex: 'none', fontWeight: '700', color: '#323870' }}>1</span>
+                  <span style={{ width: '24px', flex: 'none', fontWeight: '700', color: '#cf3425' }}>1</span>
                   <span>
                     <strong style={{ display: 'block', fontWeight: '700' }}>요청을 모아요</strong>
                     <span className="sub" style={{ fontSize: '15px' }}>
@@ -74,7 +74,7 @@ export default function Request({ v }) {
                   </span>
                 </li>
                 <li className="lrow" style={{ minHeight: '76px', alignItems: 'flex-start', padding: '14px 0' }}>
-                  <span style={{ width: '24px', flex: 'none', fontWeight: '700', color: '#323870' }}>2</span>
+                  <span style={{ width: '24px', flex: 'none', fontWeight: '700', color: '#cf3425' }}>2</span>
                   <span>
                     <strong style={{ display: 'block', fontWeight: '700' }}>후보를 찾아요</strong>
                     <span className="sub" style={{ fontSize: '15px' }}>
@@ -83,7 +83,7 @@ export default function Request({ v }) {
                   </span>
                 </li>
                 <li className="lrow" style={{ minHeight: '76px', alignItems: 'flex-start', padding: '14px 0' }}>
-                  <span style={{ width: '24px', flex: 'none', fontWeight: '700', color: '#323870' }}>3</span>
+                  <span style={{ width: '24px', flex: 'none', fontWeight: '700', color: '#cf3425' }}>3</span>
                   <span>
                     <strong style={{ display: 'block', fontWeight: '700' }}>사람이 확인해요</strong>
                     <span className="sub" style={{ fontSize: '15px' }}>
@@ -92,7 +92,7 @@ export default function Request({ v }) {
                   </span>
                 </li>
                 <li className="lrow" style={{ minHeight: '76px', alignItems: 'flex-start', padding: '14px 0' }}>
-                  <span style={{ width: '24px', flex: 'none', fontWeight: '700', color: '#323870' }}>4</span>
+                  <span style={{ width: '24px', flex: 'none', fontWeight: '700', color: '#cf3425' }}>4</span>
                   <span>
                     <strong style={{ display: 'block', fontWeight: '700' }}>지도에 올려요</strong>
                     <span className="sub" style={{ fontSize: '15px' }}>

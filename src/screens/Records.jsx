@@ -26,7 +26,7 @@ export default function Records({ v }) {
                   <div style={{ marginBottom: '24px', display: 'flex', justifyContent: 'flex-end' }}>
                     <label htmlFor="rf" className="cap" style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                       작품
-                      <select id="rf" className="sel" style={{ color: '#282D5C' }} value={v.rf} onChange={v.setRf}>
+                      <select id="rf" className="sel" style={{ color: '#211e1c' }} value={v.rf} onChange={v.setRf}>
                         <option value="">전체</option>
                         {v.rws.map((o, idx) => (
                           <option key={idx} value={o}>
@@ -84,11 +84,11 @@ export default function Records({ v }) {
                 <aside className="stick">
                   <div className="mp" ref={v.boxRef} style={{ aspectRatio: '1 / 1' }}>
                     <svg viewBox={v.m.vb} preserveAspectRatio="xMidYMid slice" role="img" aria-label="촬영지 위치 지도">
-                      <path d={KOREA_PATH} fill="#DCDCE6" />
+                      <path d={KOREA_PATH} fill="#e3dfd6" />
                       <path
                         d={KOREA_PATH_2}
-                        fill="#FBF8F6"
-                        stroke="#CBC5D6"
+                        fill="#faf7f1"
+                        stroke="#c9c2b7"
                         strokeWidth={v.m.sw}
                         strokeLinejoin="round"
                       />
@@ -223,15 +223,15 @@ export default function Records({ v }) {
                           <g transform="translate(0 -1.500)">
                             <path
                               d="M3.100 4.100H20.900A1.100 1.100 0 0 1 22 5.200V8.200H2V5.200A1.100 1.100 0 0 1 3.100 4.100Z"
-                              fill="#323870"
+                              fill="#cf3425"
                             />
                             <path
                               d="M7.700 4.100H11L8.900 8.200H5.600ZM14.700 4.100H18L15.900 8.200H12.600Z"
-                              fill="#CFC8E2"
+                              fill="#f0d5ce"
                             />
                             <path
                               d="M2 9H22V20.200A2.800 2.800 0 0 1 19.200 23H4.800A2.800 2.800 0 0 1 2 20.200Z"
-                              fill="#6560A6"
+                              fill="#ad2a1d"
                             />
                             <path
                               d="M8.300 15.900 10.900 18.400 15.700 13.300"
@@ -251,7 +251,7 @@ export default function Records({ v }) {
                       <span className="pill">
                         {p.ok && (
                           <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
-                            <circle cx="9" cy="9" r="8.500" fill="#323870" />
+                            <circle cx="9" cy="9" r="8.500" fill="#309543" />
                             <path
                               d="M5.300 9.300 7.900 11.800 12.700 6.600"
                               fill="none"
@@ -268,7 +268,7 @@ export default function Records({ v }) {
                             height="18"
                             viewBox="0 0 18 18"
                             fill="none"
-                            stroke="#5D6080"
+                            stroke="#6d6860"
                             strokeWidth="1.600"
                             strokeLinecap="round"
                             aria-hidden="true"
@@ -283,7 +283,7 @@ export default function Records({ v }) {
                             height="18"
                             viewBox="0 0 18 18"
                             fill="none"
-                            stroke="#5D6080"
+                            stroke="#6d6860"
                             strokeWidth="1.600"
                             aria-hidden="true"
                           >
@@ -345,7 +345,7 @@ export default function Records({ v }) {
                 key={idx}
                 style={{
                   padding: '24px 0',
-                  borderTop: '1px solid #E2DAE4',
+                  borderTop: '1px solid #d9d2c6',
                   display: 'grid',
                   gridTemplateColumns: 'repeat(auto-fit, minmax(min(260px, 100%), 1fr))',
                   gap: '16px 32px',

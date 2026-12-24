@@ -77,7 +77,7 @@ export default function Join({ v }) {
             ))}
           </fieldset>
           {v.jnErr && (
-            <p role="alert" style={{ marginBottom: '14px', fontWeight: '600', color: '#9A3B2E' }}>
+            <p role="alert" style={{ marginBottom: '14px', fontWeight: '600', color: '#ad2a1d' }}>
               {v.jnErrT}
             </p>
           )}

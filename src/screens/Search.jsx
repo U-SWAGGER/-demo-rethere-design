@@ -1,3 +1,5 @@
+import WorkCard from '../components/WorkCard.jsx';
+
 // 찾기
 export default function Search({ v }) {
   return (
@@ -8,7 +10,7 @@ export default function Search({ v }) {
         </h1>
         <div style={{ maxWidth: '720px' }}>
           <form className="sbox" role="search" onSubmit={v.submitQ}>
-            <span style={{ color: '#323870' }}>
+            <span style={{ color: '#cf3425' }}>
               <svg
                 width="22"
                 height="22"
@@ -100,23 +102,7 @@ export default function Search({ v }) {
               </div>
               <div className="g5 top5">
                 {v.topW.map((w, idx) => (
-                  <article key={idx} className="wc">
-                    <div className="bk" style={{ background: w.kb, color: w.kf }}>
-                      <h3 style={{ lineHeight: '1.35' }}>
-                        <a className="bt" href="#rt" onClick={w.open}>
-                          {w.t}
-                        </a>
-                      </h3>
-                      <span className="by">{w.y}</span>
-                      {w.hasimg && (
-                        <div className="bi" style={{ backgroundImage: w.bg, backgroundPosition: w.pos }}></div>
-                      )}
-                      {w.noimg && <span className="bf" aria-hidden="true"></span>}
-                    </div>
-                    <p className="wm">
-                      {w.k}, {w.cnt}
-                    </p>
-                  </article>
+                  <WorkCard key={idx} w={w} />
                 ))}
               </div>
             </section>
@@ -191,23 +177,7 @@ export default function Search({ v }) {
                 </h2>
                 <div className="g5">
                   {v.sW.map((w, idx) => (
-                    <article key={idx} className="wc">
-                      <div className="bk" style={{ background: w.kb, color: w.kf }}>
-                        <h3 style={{ lineHeight: '1.35' }}>
-                          <a className="bt" href="#rt" onClick={w.open}>
-                            {w.t}
-                          </a>
-                        </h3>
-                        <span className="by">{w.y}</span>
-                        {w.hasimg && (
-                          <div className="bi" style={{ backgroundImage: w.bg, backgroundPosition: w.pos }}></div>
-                        )}
-                        {w.noimg && <span className="bf" aria-hidden="true"></span>}
-                      </div>
-                      <p className="wm">
-                        {w.k}, {w.cnt}
-                      </p>
-                    </article>
+                    <WorkCard key={idx} w={w} />
                   ))}
                 </div>
               </section>
@@ -258,15 +228,15 @@ export default function Search({ v }) {
                               <g transform="translate(0 -1.500)">
                                 <path
                                   d="M3.100 4.100H20.900A1.100 1.100 0 0 1 22 5.200V8.200H2V5.200A1.100 1.100 0 0 1 3.100 4.100Z"
-                                  fill="#323870"
+                                  fill="#cf3425"
                                 />
                                 <path
                                   d="M7.700 4.100H11L8.900 8.200H5.600ZM14.700 4.100H18L15.900 8.200H12.600Z"
-                                  fill="#CFC8E2"
+                                  fill="#f0d5ce"
                                 />
                                 <path
                                   d="M2 9H22V20.200A2.800 2.800 0 0 1 19.200 23H4.800A2.800 2.800 0 0 1 2 20.200Z"
-                                  fill="#6560A6"
+                                  fill="#ad2a1d"
                                 />
                                 <path
                                   d="M8.300 15.900 10.900 18.400 15.700 13.300"
@@ -286,7 +256,7 @@ export default function Search({ v }) {
                           <span className="pill">
                             {p.ok && (
                               <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
-                                <circle cx="9" cy="9" r="8.500" fill="#323870" />
+                                <circle cx="9" cy="9" r="8.500" fill="#309543" />
                                 <path
                                   d="M5.300 9.300 7.900 11.800 12.700 6.600"
                                   fill="none"
@@ -303,7 +273,7 @@ export default function Search({ v }) {
                                 height="18"
                                 viewBox="0 0 18 18"
                                 fill="none"
-                                stroke="#5D6080"
+                                stroke="#6d6860"
                                 strokeWidth="1.600"
                                 strokeLinecap="round"
                                 aria-hidden="true"
@@ -318,7 +288,7 @@ export default function Search({ v }) {
                                 height="18"
                                 viewBox="0 0 18 18"
                                 fill="none"
-                                stroke="#5D6080"
+                                stroke="#6d6860"
                                 strokeWidth="1.600"
                                 aria-hidden="true"
                               >
