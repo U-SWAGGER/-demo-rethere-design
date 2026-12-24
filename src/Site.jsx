@@ -3,6 +3,7 @@ import Header from './components/Header.jsx';
 import Footer from './components/Footer.jsx';
 import Dialogs from './components/Dialogs.jsx';
 import Home from './screens/Home.jsx';
+import Landing from './screens/Landing.jsx';
 import Works from './screens/Works.jsx';
 import Work from './screens/Work.jsx';
 import Place from './screens/Place.jsx';
@@ -294,7 +295,7 @@ export default class Site extends Component {
   componentDidUpdate(a, b) {
     if (b && (b.r !== this.state.r || b.id !== this.state.id || b.tt !== this.state.tt || b.tab !== this.state.tab))
       this.props.onMove?.(this.where());
-    if (b && (b.r !== this.state.r || b.id !== this.state.id)) {
+    if (b && (b.r !== this.state.r || b.id !== this.state.id || (b.user !== this.state.user && this.state.r === 'home'))) {
       try {
         window.scrollTo(0, 0);
       } catch (e) {}
@@ -781,8 +782,8 @@ export default class Site extends Component {
         p: { ...P(p), day: p.day || '', off: p.off || '', hasOff: !!p.off, hasDay: !!p.day, why: p.why || '' },
         pTitle:
           p.s === 'ok' ? '지금 갈 수 있어요' : p.s === 'gone' ? '지금은 갈 수 없어요' : '지금 모습을 확인하고 있어요',
-        pBg: p.s === 'ok' ? '#323870' : '#E3DEEE',
-        pFg: p.s === 'ok' ? '#fff' : '#282D5C',
+        pBg: p.s === 'ok' ? '#426C53' : p.s === 'gone' ? '#F3E5E0' : '#F1E9DF',
+        pFg: p.s === 'ok' ? '#fff' : p.s === 'gone' ? '#8B382B' : '#514E47',
         pSub: p.s === 'wait' ? '다녀온 분이 알려 주면 바로 반영돼요' : agoT(p),
         pw: [...p.works]
           .sort((a, b) => byT(b).y - byT(a).y)
@@ -2392,7 +2393,8 @@ export default class Site extends Component {
   }
   render() {
     const v = this.renderVals(),
-      Screen = SCREENS[this.state.r] || SCREENS.err;
+      { r, user } = this.state,
+      Screen = r === 'home' && !user ? Landing : SCREENS[r] || SCREENS.err;
     return (
       <div className="rs" id="rt" ref={v.topRef}>
         <Header v={v} />

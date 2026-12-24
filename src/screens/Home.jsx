@@ -2,7 +2,7 @@ import heroBooks from '../assets/hero-books.webp';
 import heroSky from '../assets/hero-sky.webp';
 import mapPin from '../assets/map-pin.webp';
 
-// 첫 화면
+// 로그인 후 홈
 export default function Home({ v }) {
   return (
     <>
@@ -40,7 +40,7 @@ export default function Home({ v }) {
           </p>
           <div className="find">
             <form className="sbox" role="search" onSubmit={v.submitQ}>
-              <span style={{ color: '#323870' }}>
+              <span style={{ color: 'var(--red)' }}>
                 <svg
                   width="22"
                   height="22"

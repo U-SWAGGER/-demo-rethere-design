@@ -25,7 +25,8 @@ npm run dev
 
 | 번호 | 화면 | 여는 주소 | 그림 |
 | --- | --- | --- | --- |
-| 1 | 첫 화면 | `#/` | [보기](docs/screens/1-Site.webp) |
+| 1 | 랜딩 (로그인 전) | `#/` | |
+| 1-1 | 홈 (로그인 후) | `#/`에서 로그인 | [보기](docs/screens/1-Site.webp) |
 | 2 | 작품 | `#/works` | [보기](docs/screens/2-SiteWorks.webp) |
 | 3 | 작품 상세 | `#/work/도깨비` | [보기](docs/screens/3-SiteWork.webp) |
 | 4 | 장소 상세 | `#/place/saejae` | [보기](docs/screens/4-SitePlace.webp) |

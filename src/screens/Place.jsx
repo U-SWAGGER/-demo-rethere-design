@@ -52,6 +52,7 @@ export default function Place({ v }) {
                   }}
                 >
                   <div
+                    className="then-card"
                     style={{
                       minHeight: '280px',
                       padding: '24px',
@@ -64,6 +65,7 @@ export default function Place({ v }) {
                       gap: '24px',
                     }}
                   >
+                    <span className="time-label">ARCHIVE FRAME&nbsp; / &nbsp;그때</span>
                     <div className="big" style={{ fontSize: '44px' }}>
                       {v.thenY}
                     </div>
@@ -79,7 +81,8 @@ export default function Place({ v }) {
                       {v.thenT}
                     </p>
                   </div>
-                  <div style={{ display: 'flex', flexDirection: 'column' }}>
+                  <div className="now-card" style={{ display: 'flex', flexDirection: 'column' }}>
+                    <span className="time-label now-label">FIELD NOTE&nbsp; / &nbsp;지금</span>
                     <div
                       className="im"
                       style={{ flex: '1', minHeight: '220px', backgroundImage: v.p.bg, backgroundPosition: '50% 76%' }}
