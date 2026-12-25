@@ -79,7 +79,19 @@ export default class Site extends Component {
       paErr: false,
       mday: 0,
     };
-    this.empty = { rd: '', rw: [], rseen: true, rs: 0, rv: '', rt: [], rx: '', rp: 0, rtry: false, redit: null };
+    this.empty = {
+      rd: '',
+      rw: [],
+      rseen: true,
+      rs: 0,
+      rv: '',
+      ro: '',
+      rt: [],
+      rx: '',
+      rp: 0,
+      rtry: false,
+      redit: null,
+    };
     this.state = {
       r,
       id: id || '',
@@ -1049,6 +1061,7 @@ export default class Site extends Component {
           [!S.rseen || S.rw.length, '보고 온 작품'],
           [S.rs, '만족도'],
           [S.rv, '지금 모습'],
+          [S.rv !== 'etc' || S.ro.trim(), '기타에 적을 한 줄'],
         ]
           .filter((x) => !x[0])
           .map((x) => x[1]),
@@ -1092,6 +1105,11 @@ export default class Site extends Component {
         rtg: TAGS.map((t) =>
           this.chip(S.rt.includes(t), t, set({ rt: S.rt.includes(t) ? S.rt.filter((x) => x !== t) : [...S.rt, t] })),
         ),
+        isEtc: S.rv === 'etc',
+        ro: S.ro,
+        setRo: val('ro'),
+        roBad: S.rtry && !S.ro.trim() ? 'true' : 'false',
+        rxLen: S.rx.length,
         rx: S.rx,
         setRx: val('rx'),
         pics: Array.from({ length: S.rp }, (_, i) => ({ i })),
@@ -1101,7 +1119,16 @@ export default class Site extends Component {
         cancel: this.go('place', p.id),
         post: () => {
           if (miss.length) return this.setState({ rtry: true });
-          const nr = { id: p.id, d: S.rd, w: S.rw, s: S.rs, v: S.rv, x: S.rx, t: S.rt };
+          const nr = {
+            id: p.id,
+            d: S.rd,
+            w: S.rw,
+            s: S.rs,
+            v: S.rv,
+            o: S.rv === 'etc' ? S.ro.trim() : '',
+            x: S.rx,
+            t: S.rt,
+          };
           this.setState({
             recs: S.redit ? S.recs.map((y) => (y === S.redit ? { ...nr, ed: true } : y)) : [...S.recs, nr],
             r: 'records',
@@ -2476,7 +2503,7 @@ export default class Site extends Component {
       wd: wday(r.d) + '요일',
       full: dot(r.d),
       rw: r.w.length ? r.w.join(', ') : '작품은 안 봤어요',
-      vt: VOTE[r.v],
+      vt: VOTE[r.v] + (r.o ? ': ' + r.o : ''),
       vok: r.v === 'ok',
       s: r.s,
       starT: '만족도 ' + r.s + '점' + (r.ed ? ', 수정됨' : ''),
@@ -2487,6 +2514,7 @@ export default class Site extends Component {
         rs: r.s,
         rv: r.v,
         rt: r.t || [],
+        ro: r.o || '',
         rx: r.x || '',
         redit: r,
       }),

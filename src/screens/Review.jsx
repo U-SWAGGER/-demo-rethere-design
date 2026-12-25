@@ -90,6 +90,23 @@ export default function Review({ v }) {
                   </button>
                 ))}
               </div>
+              {v.isEtc && (
+                <div style={{ marginTop: '14px' }}>
+                  <label className="lab" htmlFor="ro">
+                    어떤 모습이었나요?
+                  </label>
+                  <input
+                    id="ro"
+                    className="fld"
+                    maxLength="50"
+                    autoComplete="off"
+                    aria-invalid={v.roBad}
+                    placeholder="예: 공사 중이라 가까이 갈 수 없었어요"
+                    value={v.ro}
+                    onChange={v.setRo}
+                  />
+                </div>
+              )}
               <p className="sub" aria-live="polite" style={{ marginTop: '10px', fontSize: '15px' }}>
                 {v.fx}
               </p>
@@ -111,6 +128,7 @@ export default function Review({ v }) {
               <textarea
                 className="fld"
                 aria-label="글로 남기기"
+                maxLength="500"
                 style={{
                   height: '112px',
                   marginTop: '12px',
@@ -122,6 +140,9 @@ export default function Review({ v }) {
                 placeholder="다음에 갈 사람에게 알려 주고 싶은 것"
                 value={v.rx}
               />
+              <p className="cap" style={{ marginTop: '4px', textAlign: 'right' }}>
+                {v.rxLen} / 500
+              </p>
               <div style={{ marginTop: '12px', display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
                 {v.pics.map((i, idx) => (
                   <div
