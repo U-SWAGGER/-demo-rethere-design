@@ -1,3 +1,4 @@
+import MapBox from '../components/MapBox.jsx';
 import { KOREA_PATH, KOREA_PATH_2 } from '../data/koreaPath.js';
 
 // 작품 상세
@@ -122,7 +123,7 @@ export default function Work({ v }) {
             )}
           </div>
           {v.wHas && (
-            <div className="mp pl-map wk-map" ref={v.boxRef}>
+            <MapBox v={v} className="mp pl-map wk-map">
               <svg viewBox={v.m.vb} preserveAspectRatio="xMidYMid slice" role="img" aria-label="촬영지 위치 지도">
                 <path d={KOREA_PATH} fill="#e3dfd6" />
                 <path d={KOREA_PATH_2} fill="#faf7f1" stroke="#c9c2b7" strokeWidth={v.m.sw} strokeLinejoin="round" />
@@ -147,7 +148,7 @@ export default function Work({ v }) {
                   −
                 </button>
               </div>
-            </div>
+            </MapBox>
           )}
         </aside>
       </div>

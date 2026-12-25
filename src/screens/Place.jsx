@@ -1,3 +1,4 @@
+import MapBox from '../components/MapBox.jsx';
 import { KOREA_PATH, KOREA_PATH_2 } from '../data/koreaPath.js';
 
 // 장소 상세
@@ -296,7 +297,7 @@ export default function Place({ v }) {
           <button className="pl-fix" onClick={v.soonFix}>
             정보가 달라요 · 수정 요청
           </button>
-          <div className="mp pl-map" ref={v.boxRef}>
+          <MapBox v={v} className="mp pl-map">
             {v.mapBg ? (
               <>
                 <div
@@ -344,7 +345,7 @@ export default function Place({ v }) {
                 −
               </button>
             </div>
-          </div>
+          </MapBox>
           <button className="pl-more" onClick={v.p.onMap}>
             지도 크게 보기 →
           </button>

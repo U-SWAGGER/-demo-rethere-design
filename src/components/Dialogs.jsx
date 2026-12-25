@@ -1,3 +1,5 @@
+import googleG from '../assets/google-g.png';
+
 // 화면 위에 뜨는 창과 알림
 export default function Dialogs({ v }) {
   return (
@@ -42,11 +44,22 @@ export default function Dialogs({ v }) {
             </div>
             <p className="sub">찾고 보는 것은 로그인 없이 할 수 있어요. 리뷰, 일정, 저장에만 필요해요.</p>
             <div style={{ marginTop: '20px', display: 'grid', gap: '8px' }}>
-              <button className="btn pri" onClick={v.doLogin}>
-                카카오 계정으로 계속하기
+              {/* 색, 심볼, 문구는 각 회사의 규칙이라 우리 색으로 바꾸지 않는다 */}
+              <button className="lgb" data-w="kakao" onClick={() => v.doLogin('카카오')}>
+                <svg width="18" height="18" viewBox="0 0 18 18" fill="#000" aria-hidden="true">
+                  <path d="M9 .6C4.029.6 0 3.713 0 7.552c0 2.388 1.558 4.493 3.932 5.745l-.999 3.648c-.088.322.28.579.563.392l4.377-2.889c.37.036.745.057 1.127.057 4.97 0 9-3.114 9-6.953S13.97.6 9 .6" />
+                </svg>
+                카카오 로그인
               </button>
-              <button className="btn sec2" onClick={v.doLogin}>
-                구글 계정으로 계속하기
+              <button className="lgb" data-w="naver" onClick={() => v.doLogin('네이버')}>
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="#fff" aria-hidden="true">
+                  <path d="M10.85 8.56 4.92 0H0v16h5.15V7.44L11.08 16H16V0h-5.15Z" />
+                </svg>
+                네이버 로그인
+              </button>
+              <button className="lgb" data-w="google" onClick={() => v.doLogin('구글')}>
+                <img src={googleG} width="18" height="18" alt="" style={{ objectFit: 'contain' }} />
+                Google 계정으로 로그인
               </button>
             </div>
             <p className="cap" style={{ marginTop: '14px', display: 'flex', alignItems: 'center', gap: '8px' }}>
@@ -55,6 +68,91 @@ export default function Dialogs({ v }) {
                 가입하기
               </a>
             </p>
+          </div>
+        </div>
+      )}
+      {v.d_link && (
+        <div className="dim">
+          <div className="dlg" role="dialog" aria-modal="true" aria-label="이름과 가입한 사람 잇기">
+            <div
+              style={{
+                marginBottom: '12px',
+                display: 'flex',
+                justifyContent: 'space-between',
+                alignItems: 'flex-start',
+                gap: '12px',
+              }}
+            >
+              <h2 className="h2" style={{ fontSize: '23px' }}>
+                {v.lkAsk ? `${v.lk}, ${v.lkP} 님이 같은 사람인가요?` : `‘${v.lk}’은 누구인가요?`}
+              </h2>
+              <button
+                className="ib"
+                style={{ flex: 'none', margin: '-6px -8px 0 0' }}
+                onClick={v.closeDlg}
+                aria-label="닫기"
+              >
+                <svg
+                  width="22"
+                  height="22"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M6 6l12 12M18 6 6 18" />
+                </svg>
+              </button>
+            </div>
+            {!v.lkAsk && (
+              <form onSubmit={v.lkNext}>
+                <p className="sub">이름만 적어 둔 사람이 초대를 수락했다면, 일행 가운데 누구인지 골라 주세요.</p>
+                <div className="xl" role="radiogroup" aria-label="일행">
+                  {v.lkL.map((m) => (
+                    <label key={m.n} className="xr lkr">
+                      <span className="av">{m.i}</span>
+                      <div style={{ paddingLeft: '12px' }}>
+                        <strong style={{ fontWeight: '600' }}>{m.n}</strong>
+                      </div>
+                      <input type="radio" name="lk" checked={m.on} onChange={m.pick} />
+                    </label>
+                  ))}
+                </div>
+                <button
+                  className="btn pri"
+                  type="submit"
+                  style={{ width: '100%', marginTop: '20px' }}
+                  disabled={!v.lkP}
+                >
+                  다음
+                </button>
+              </form>
+            )}
+            {v.lkAsk && (
+              <>
+                <p className="sub">이으면 적어 둔 지출과 정산이 {v.lkP} 님에게 옮겨 가요.</p>
+                <dl className="lkd">
+                  <dt>지출</dt>
+                  <dd>{v.lkCost}</dd>
+                  <dt>인원</dt>
+                  <dd>
+                    {v.lkPer}
+                    {v.lkPerT && <span className="cap">{v.lkPerT}</span>}
+                  </dd>
+                </dl>
+                <div style={{ marginTop: '20px', display: 'flex', gap: '8px' }}>
+                  <button className="btn sec2" style={{ flex: '1' }} onClick={v.lkBack}>
+                    다시 고르기
+                  </button>
+                  <button className="btn pri" style={{ flex: '1' }} onClick={v.lkDo}>
+                    같은 사람이에요
+                  </button>
+                </div>
+              </>
+            )}
           </div>
         </div>
       )}

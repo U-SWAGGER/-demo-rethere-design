@@ -1,3 +1,4 @@
+import MapBox from '../components/MapBox.jsx';
 import { KOREA_PATH, KOREA_PATH_2 } from '../data/koreaPath.js';
 
 // 지도
@@ -152,7 +153,7 @@ export default function MapView({ v }) {
             )}
           </div>
         </div>
-        <div className="mp mm" data-v={v.mv} ref={v.boxRef} style={{ height: '100%', borderRadius: '0' }}>
+        <MapBox v={v} className="mp mm" data-v={v.mv} style={{ height: '100%', borderRadius: '0' }}>
           <svg viewBox={v.m.vb} preserveAspectRatio="xMidYMid slice" role="img" aria-label="촬영지 위치 지도">
             <path d={KOREA_PATH} fill="#e3dfd6" />
             <path d={KOREA_PATH_2} fill="#faf7f1" stroke="#c9c2b7" strokeWidth={v.m.sw} strokeLinejoin="round" />
@@ -318,7 +319,7 @@ export default function MapView({ v }) {
               </div>
             </div>
           )}
-        </div>
+        </MapBox>
       </div>
     </>
   );
