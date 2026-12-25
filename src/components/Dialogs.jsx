@@ -1,4 +1,5 @@
 import googleG from '../assets/google-g.png';
+import naverLogin from '../assets/naver-login.png';
 
 // 화면 위에 뜨는 창과 알림
 export default function Dialogs({ v }) {
@@ -52,10 +53,7 @@ export default function Dialogs({ v }) {
                 카카오 로그인
               </button>
               <button className="lgb" data-w="naver" onClick={() => v.doLogin('네이버')}>
-                <svg width="16" height="16" viewBox="0 0 16 16" fill="#fff" aria-hidden="true">
-                  <path d="M10.85 8.56 4.92 0H0v16h5.15V7.44L11.08 16H16V0h-5.15Z" />
-                </svg>
-                네이버 로그인
+                <img src={naverLogin} width="210" height="48" alt="네이버 로그인" />
               </button>
               <button className="lgb" data-w="google" onClick={() => v.doLogin('구글')}>
                 <img src={googleG} width="18" height="18" alt="" style={{ objectFit: 'contain' }} />
