@@ -401,6 +401,16 @@ export default function Trip({ v }) {
                         친구 추가
                       </button>
                     )}
+                    {m.canL && (
+                      <button
+                        className="txt"
+                        style={{ fontSize: '15px' }}
+                        onClick={m.link}
+                        aria-label={m.n + ', 가입한 사람과 잇기'}
+                      >
+                        가입한 사람과 잇기
+                      </button>
+                    )}
                     {m.canX && (
                       <button className="ib" onClick={m.out} aria-label={m.oL}>
                         <svg
@@ -421,6 +431,11 @@ export default function Trip({ v }) {
                   </li>
                 ))}
               </ul>
+              {v.mmG && (
+                <p className="cap" style={{ marginTop: '10px' }}>
+                  이름만 적은 사람이 가입해서 들어오면, 여행을 만든 사람이 두 이름을 이어 줄 수 있어요.
+                </p>
+              )}
               <form onSubmit={v.mmAdd} style={{ marginTop: '16px' }}>
                 <label className="lab" htmlFor="mmn">
                   가입하지 않은 사람

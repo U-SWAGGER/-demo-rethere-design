@@ -30,7 +30,7 @@ export default function Me({ v }) {
             </div>
             <div className="mer">
               <span className="sub">로그인</span>
-              <strong style={{ flex: '1', fontWeight: '600' }}>카카오 계정</strong>
+              <strong style={{ flex: '1', fontWeight: '600' }}>{v.lw} 계정</strong>
               <button className="txt" style={{ fontSize: '15px' }} onClick={v.logout}>
                 로그아웃
               </button>

@@ -87,10 +87,12 @@ export default class Site extends Component {
       nm: '유수',
       scr: false,
       menu: false,
-      dlg: ['login', 'share', 'fix', 'inv', 'img', 'off'].includes(x) ? x : '',
+      dlg: ['login', 'share', 'fix', 'inv', 'img', 'off', 'link'].includes(x) ? x : '',
       toast: '',
       load: false,
       ar: 1.4,
+      mc: ['no', 'fail'].includes(x) ? x : '',
+      lw: r === 'join' && ['구글', '네이버'].includes(id) ? id : '카카오',
       cut: 28.7,
       shot: 0,
       z: 1,
@@ -165,7 +167,7 @@ export default class Site extends Component {
       ...this.empty,
       exp: {
         '영월 주말 여행': [
-          { id: 3, n: '간식', a: 23500, who: '유수', d: '', m: '' },
+          { id: 3, n: '간식', a: 23500, who: x === 'link' ? '수빈' : '유수', d: '', m: '' },
           { id: 2, n: '기차표', a: 86400, who: '현우', d: '', m: '' },
           { id: 1, n: '숙소', a: 120000, who: '지은', d: '2026-12-20', m: '조식 포함' },
         ],
@@ -193,7 +195,13 @@ export default class Site extends Component {
         ],
       },
       mem: {
-        '영월 주말 여행': [{ n: '', me: true, own: true }, { n: '지은' }, { n: '현우' }, { n: '수빈', ghost: true }],
+        '영월 주말 여행': [
+          { n: '', me: true, own: x !== 'mate' },
+          { n: '지은', own: x === 'mate' },
+          { n: '현우' },
+          { n: '수빈', ghost: true },
+          ...(x === 'link' ? [{ n: '빈이' }] : []),
+        ],
       },
       note: {
         '영월 주말 여행': [
@@ -203,6 +211,9 @@ export default class Site extends Component {
         ],
       },
       mmN: '',
+      lk: x === 'link' ? '수빈' : '',
+      lkP: '',
+      lkS: false,
       noN: '',
       paid: {},
       ivd: {},
@@ -280,7 +291,7 @@ export default class Site extends Component {
         rep: [{ t: '청록다방 리뷰', s: '도현 님이 씀', d: '12.22', x: '사람 얼굴이 보여요', id: 'dabang' }],
       },
       ...this.fresh,
-      tt: ['cost', 'mem'].includes(x) ? x : 'plan',
+      tt: ['link', 'mate'].includes(x) ? 'mem' : ['cost', 'mem'].includes(x) ? x : 'plan',
     };
   }
   componentDidMount() {
@@ -574,11 +585,17 @@ export default class Site extends Component {
       d_take: S.dlg === 'take',
       d_off: S.dlg === 'off',
       d_list: S.dlg === 'list',
+      d_link: S.dlg === 'link',
+      mc: S.mc,
+      mcYes: set({ mc: 'ok' }),
+      // 모바일의 지도 화면은 목록으로 돌아간다
+      mcNo: set({ mc: 'no', mv: 'list' }),
+      lw: S.lw,
       openRule: set({ dlg: 'rule' }),
-      doLogin: () => {
+      doLogin: (lw) => {
         const f = this.after;
         this.after = null;
-        this.setState({ dlg: '', user: true }, () => {
+        this.setState({ dlg: '', user: true, lw }, () => {
           this.say('로그인했어요');
           if (f) f();
         });
@@ -904,7 +921,8 @@ export default class Site extends Component {
         setMr: val('mr', { z: 1 }),
         regO: REGION,
         mst: chips(L, 'ms'),
-        mL: v.map(P),
+        // 지도가 없으면 고른 장소를 띄울 자리가 없어 바로 장소로 간다
+        mL: v.map(P).map((p) => (S.mc === 'ok' ? p : { ...p, pick: p.open, cur: false, curBg: 'transparent' })),
         mn: v.length,
         mNone: !v.length,
         mReset: set({ mq: '', mr: '', ms: 'all' }),
@@ -1833,7 +1851,13 @@ export default class Site extends Component {
               ? '여행을 만든 사람'
               : m.ghost
                 ? '이름만 적은 사람'
-                : '일행';
+                : m.as
+                  ? '일행. ‘' + m.as + '’으로 적었던 사람'
+                  : '일행';
+      // 이름만 적은 사람과 이을 수 있는 일행. 이미 이은 사람은 뺀다
+      const lkC = M.filter((m) => !m.me && !m.ghost && !m.left && !m.as),
+        lkX = X.filter((x) => x.who === S.lk),
+        lkN = M.filter((m) => m.n !== S.lk).length;
       Object.assign(O, {
         tp: { ...t, n: t.p.length + '곳' },
         xT: won(sum),
@@ -1897,6 +1921,8 @@ export default class Site extends Component {
           r: who(m) + (m.me ? ', 나' : ''),
           ghost: m.ghost || m.left ? 'true' : 'false',
           canX: own && !m.me,
+          canL: own && !!m.ghost && lkC.length > 0,
+          link: set({ dlg: 'link', lk: m.n, lkP: '', lkS: false }),
           oL: m.n + (m.left || m.ghost ? ' 정산에서 빼기' : ' 내보내기'),
           out: () => {
             if (X.length && !m.left && !m.ghost) {
@@ -1914,6 +1940,40 @@ export default class Site extends Component {
             this.say(m.n + ' 님에게 친구 요청을 보냈어요');
           },
         })),
+        mmG: !own && M.some((m) => m.ghost),
+        lk: S.lk,
+        lkP: S.lkP,
+        lkL: lkC.map((m) => ({ n: m.n, i: m.n[0], on: S.lkP === m.n, pick: set({ lkP: m.n }) })),
+        lkAsk: S.lkS,
+        lkNext: (e) => {
+          e.preventDefault();
+          if (S.lkP) this.setState({ lkS: true });
+        },
+        lkBack: set({ lkS: false }),
+        lkCost: lkX.length
+          ? lkX.length + '건, ' + won(lkX.reduce((a, x) => a + x.a, 0)) + '원이 ' + S.lkP + ' 님이 낸 것으로 바뀌어요'
+          : S.lk + ' 이름으로 낸 지출은 없어요',
+        lkPer: M.length + '명에서 ' + lkN + '명으로 줄어요',
+        lkPerT: X.length
+          ? '총액 ' +
+            won(sum) +
+            '원은 그대로이고, 한 사람당 ' +
+            won(K.per) +
+            '원에서 ' +
+            won(Math.floor(sum / lkN)) +
+            '원이 돼요'
+          : '',
+        lkDo: () => {
+          this.setState({
+            dlg: '',
+            exp: { ...S.exp, [t.t]: X.map((x) => (x.who === S.lk ? { ...x, who: S.lkP } : x)) },
+            mem: {
+              ...S.mem,
+              [t.t]: M.filter((m) => m.n !== S.lk).map((m) => raw(m.n === S.lkP ? { ...m, as: S.lk } : m)),
+            },
+          });
+          this.say(S.lk + ', ' + S.lkP + ' 님을 이었어요');
+        },
         mmN: S.mmN,
         setMmN: val('mmN'),
         mmAdd: (e) => {

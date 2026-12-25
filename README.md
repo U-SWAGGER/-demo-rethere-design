@@ -33,6 +33,8 @@ npm run dev
 | 4-1 | 그때와 지금이 있는 장소 | `#/place/dabang` | [보기](docs/screens/4-1-SiteThen.webp) |
 | 4-2 | 갈 수 없는 장소 | `#/place/set` | [보기](docs/screens/4-2-SiteGone.webp) |
 | 5 | 지도 | `#/map` | [보기](docs/screens/5-SiteMap.webp) |
+| 5-1 | 지도에 동의하지 않았을 때 | `#/map/saejae/no` | |
+| 5-2 | 지도를 못 불러왔을 때 | `#/map/saejae/fail` | |
 | 6 | 찾기 결과 | `#/search/영월` | [보기](docs/screens/6-SiteSearch.webp) |
 | 6-1 | 찾기 결과 없음 | `#/search/폭싹 속았수다` | [보기](docs/screens/6-1-SiteNone.webp) |
 
@@ -56,6 +58,8 @@ npm run dev
 | 10-2 | 여행 상세, 정산과 메시지 | `#/trip/영월 주말 여행/cost` | [보기](docs/screens/10-2-SiteTrip.webp) |
 | 10-3 | 정산 상세 | `#/settle/영월 주말 여행` | [보기](docs/screens/10-3-SiteSettle.webp) |
 | 10-4 | 여행 상세, 일행과 메모 | `#/trip/영월 주말 여행/mem` | [보기](docs/screens/10-4-SiteCrew.webp) |
+| 10-4-1 | 이름만 적은 일행과 가입한 사람 잇기 | `#/trip/영월 주말 여행/link` | |
+| 10-4-2 | 만든 사람이 아닌 일행이 볼 때 | `#/trip/영월 주말 여행/mate` | |
 | 10-5 | 여행 기록 | `#/log/영월 가을 여행` | [보기](docs/screens/10-5-SiteLog.webp) |
 
 ### 함께 쓰기와 공유
@@ -75,6 +79,7 @@ npm run dev
 | --- | --- | --- | --- |
 | 12 | 로그인 | `#/place/cheong/login` | [보기](docs/screens/12-SiteLogin.webp) |
 | 12-1 | 가입 | `#/join` | [보기](docs/screens/12-1-SiteJoin.webp) |
+| 12-1 | 가입, 구글이나 네이버로 | `#/join/구글`, `#/join/네이버` | |
 | 13 | 내 정보 | `#/me` | [보기](docs/screens/13-SiteMe.webp) |
 | 13-1 | 친구 | `#/friends` | |
 | 14 | 알림 | `#/noti` | [보기](docs/screens/14-SiteNoti.webp) |

@@ -10,7 +10,7 @@ export default function Join({ v }) {
             어떻게 부를까요?
           </h1>
           <p className="sub" style={{ margin: '10px 0 28px' }}>
-            카카오 계정으로 로그인했어요. 이름은 리뷰와 공유한 여행에 보여요.
+            {v.lw} 계정으로 로그인했어요. 이름은 리뷰와 공유한 여행에 보여요.
           </p>
           <div style={{ border: '0', paddingTop: '0' }}>
             <label className="lab" htmlFor="jnn" style={{ display: 'flex', justifyContent: 'space-between' }}>

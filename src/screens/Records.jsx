@@ -1,3 +1,4 @@
+import MapBox from '../components/MapBox.jsx';
 import { KOREA_PATH, KOREA_PATH_2 } from '../data/koreaPath.js';
 
 // 내 기록: 다녀온 곳, 저장한 곳과 목록, 여행 일정
@@ -82,7 +83,7 @@ export default function Records({ v }) {
                   ))}
                 </div>
                 <aside className="stick">
-                  <div className="mp" ref={v.boxRef} style={{ aspectRatio: '1 / 1' }}>
+                  <MapBox v={v} className="mp" style={{ aspectRatio: '1 / 1' }}>
                     <svg viewBox={v.m.vb} preserveAspectRatio="xMidYMid slice" role="img" aria-label="촬영지 위치 지도">
                       <path d={KOREA_PATH} fill="#e3dfd6" />
                       <path
@@ -137,7 +138,7 @@ export default function Records({ v }) {
                         </svg>
                       </button>
                     </div>
-                  </div>
+                  </MapBox>
                   <p className="cap" style={{ marginTop: '10px' }}>
                     다녀온 곳을 지도에 모았어요.
                   </p>
