@@ -191,6 +191,9 @@ export default function Header({ v }) {
                 <a href="#rt" onClick={v.go_me} aria-current={v.c_me}>
                   내 정보
                 </a>
+                <a href="#rt" onClick={v.go_friends} aria-current={v.c_fr}>
+                  친구
+                </a>
                 <button className="btn sec2" style={{ width: '100%', marginTop: '18px' }} onClick={v.logout}>
                   로그아웃
                 </button>

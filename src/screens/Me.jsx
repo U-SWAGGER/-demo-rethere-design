@@ -1,4 +1,4 @@
-// 내 정보, 알림 설정, 친구
+// 내 정보, 알림 설정
 export default function Me({ v }) {
   return (
     <>
@@ -92,57 +92,11 @@ export default function Me({ v }) {
               친구
             </h2>
             <div className="mer">
-              <span style={{ flex: '1', minWidth: '0' }}>
-                <strong style={{ display: 'block', fontWeight: '600' }}>내 친구 코드</strong>
-                <span className="cap">친구에게 알려 주면 나를 찾을 수 있어요</span>
-              </span>
-              <strong style={{ fontWeight: '700', letterSpacing: '.06em' }}>RT4K7M</strong>
-              <button className="txt" style={{ fontSize: '15px' }} onClick={v.frCopy}>
-                복사
-              </button>
+              <span style={{ flex: '1', minWidth: '0' }}>{v.frT}</span>
+              <a href="#rt" className="txt" style={{ fontSize: '15px' }} onClick={v.go_friends}>
+                친구 보기
+              </a>
             </div>
-            {v.frL.map((f, idx) => (
-              <div key={idx} className="mer">
-                <span className="av">{f.i}</span>
-                <span style={{ flex: '1' }}>
-                  <strong style={{ fontWeight: '600' }}>{f.n}</strong>
-                  <span className="cap" style={{ display: 'block' }}>
-                    {f.s}
-                  </span>
-                </span>
-                {f.ask && (
-                  <button
-                    className="btn sec2"
-                    style={{ minHeight: '44px', padding: '0 16px', fontSize: '15px' }}
-                    onClick={f.yes}
-                  >
-                    수락
-                  </button>
-                )}
-                <button className="txt" style={{ fontSize: '15px' }} onClick={f.no}>
-                  {f.nT}
-                </button>
-              </div>
-            ))}
-            <form style={{ paddingTop: '8px', display: 'flex', gap: '8px', maxWidth: '420px' }} onSubmit={v.frAdd}>
-              <input
-                className="fld"
-                aria-label="친구 코드"
-                maxLength="6"
-                autoComplete="off"
-                value={v.frC}
-                onChange={v.setFrC}
-                placeholder="친구 코드 여섯 자리"
-              />
-              <button className="btn sec2" type="submit">
-                요청
-              </button>
-            </form>
-            {v.frErr && (
-              <p role="alert" style={{ marginTop: '10px', fontSize: '15px', fontWeight: '600', color: '#ad2a1d' }}>
-                코드 여섯 자리를 모두 적어 주세요.
-              </p>
-            )}
           </section>
         </div>
         <button className="txt" style={{ marginTop: '28px', fontSize: '15px', color: '#6d6860' }} onClick={v.openQuit}>

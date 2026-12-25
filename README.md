@@ -75,7 +75,8 @@ npm run dev
 | --- | --- | --- | --- |
 | 12 | 로그인 | `#/place/cheong/login` | [보기](docs/screens/12-SiteLogin.webp) |
 | 12-1 | 가입 | `#/join` | [보기](docs/screens/12-1-SiteJoin.webp) |
-| 13 | 내 정보와 친구 | `#/me` | [보기](docs/screens/13-SiteMe.webp) |
+| 13 | 내 정보 | `#/me` | [보기](docs/screens/13-SiteMe.webp) |
+| 13-1 | 친구 | `#/friends` | |
 | 14 | 알림 | `#/noti` | [보기](docs/screens/14-SiteNoti.webp) |
 | 15 | 정보 고치기 요청 | `#/place/cheong/fix` | [보기](docs/screens/15-SiteFix.webp) |
 | 16 | 고객센터 | `#/help` | [보기](docs/screens/16-SiteHelp.webp) |

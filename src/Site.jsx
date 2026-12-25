@@ -16,6 +16,7 @@ import Trip from './screens/Trip.jsx';
 import TripForm from './screens/TripForm.jsx';
 import SharedTrip from './screens/SharedTrip.jsx';
 import Join from './screens/Join.jsx';
+import Friends from './screens/Friends.jsx';
 import Me from './screens/Me.jsx';
 import Help from './screens/Help.jsx';
 import NotFound from './screens/NotFound.jsx';
@@ -47,6 +48,7 @@ const SCREENS = {
   shared: SharedTrip,
   join: Join,
   me: Me,
+  friends: Friends,
   help: Help,
   err: NotFound,
   admin: Admin,
@@ -510,6 +512,7 @@ export default class Site extends Component {
       'shared',
       'join',
       'me',
+      'friends',
       'help',
       'err',
       'admin',
@@ -523,6 +526,7 @@ export default class Site extends Component {
     });
     R.go_records = this.need(this.go('records'));
     R.go_me = this.need(this.go('me', '', { meE: false }));
+    R.go_friends = this.need(this.go('friends', '', { frC: '', frx: false }));
     R.go_tripL = this.go('records', '', { tab: 'trip' });
     R.go_tripnew = this.go('tripnew', '', { nw: { n: '', s: '', e: '', p: [], was: '' }, nwx: '' });
     R.go_join = this.go('join', '', { jn: { n: '', age: false, use: false, priv: false }, jnx: '' });
@@ -533,6 +537,7 @@ export default class Site extends Component {
       c_works: cur(['works', 'work']),
       c_rec: cur(['records', 'review', 'trip', 'tripnew', 'settle', 'log']),
       c_me: cur(['me']),
+      c_fr: cur(['friends']),
       nm: S.nm,
       nmT: S.nm + ' 님',
       isAd: S.r === 'admin' ? 'true' : 'false',
@@ -2193,22 +2198,34 @@ export default class Site extends Component {
         })),
       })),
     });
-    if (S.r === 'me')
+    if (S.r === 'me') {
+      const n = S.fr.filter((f) => !f.ask && !f.w).length,
+        a = S.fr.filter((f) => f.ask).length;
+      O.frT = '친구 ' + n + '명' + (a ? ', 받은 요청 ' + a + '건' : '');
+    }
+    if (S.r === 'friends') {
+      const L = S.fr.map((f) => ({
+        n: f.n,
+        i: f.n[0],
+        ask: !!f.ask,
+        w: !!f.w,
+        s: f.ask ? '친구가 되고 싶어 해요' : f.w ? '수락을 기다리고 있어요' : '',
+        nT: f.ask ? '거절' : f.w ? '취소' : '끊기',
+        yes: () => {
+          this.setState({ fr: S.fr.map((y) => (y === f ? { n: f.n } : y)) });
+          this.say(f.n + ' 님과 친구가 됐어요');
+        },
+        no: () => this.setState({ fr: S.fr.filter((y) => y !== f) }),
+      }));
       Object.assign(O, {
         frCopy: () =>
           this.copy('RT4K7M', this.top).then((ok) => this.say(ok ? '친구 코드를 복사했어요' : '복사하지 못했어요')),
-        frL: S.fr.map((f) => ({
-          n: f.n,
-          i: f.n[0],
-          ask: !!f.ask,
-          s: f.ask ? '친구가 되고 싶어 해요' : f.w ? '수락을 기다리고 있어요' : '친구',
-          nT: f.ask ? '거절' : f.w ? '취소' : '끊기',
-          yes: () => {
-            this.setState({ fr: S.fr.map((y) => (y === f ? { n: f.n } : y)) });
-            this.say(f.n + ' 님과 친구가 됐어요');
-          },
-          no: () => this.setState({ fr: S.fr.filter((y) => y !== f) }),
-        })),
+        frG: [
+          { t: '받은 요청', l: L.filter((f) => f.ask) },
+          { t: '보낸 요청', l: L.filter((f) => f.w) },
+          { t: '내 친구', l: L.filter((f) => !f.ask && !f.w) },
+        ].filter((g) => g.l.length),
+        frNone: !L.length,
         frC: S.frC,
         setFrC: (e) => this.setState({ frC: e.target.value.toUpperCase(), frx: false }),
         frErr: S.frx,
@@ -2219,6 +2236,7 @@ export default class Site extends Component {
           this.say('친구 요청을 보냈어요');
         },
       });
+    }
     // 운영: 장소 자료 고치기와 되돌리기
     if (S.r === 'admin') {
       const on = S.adt === 'edit',
