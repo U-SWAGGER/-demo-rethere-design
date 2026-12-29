@@ -114,10 +114,6 @@ export default function Home({ v }) {
         </div>
         <div>
           <figure className="pl-hero">
-            <i />
-            <i />
-            <i />
-            <i />
             <span className="pl-tag">PLACE / NOW</span>
             <a
               href="#rt"
@@ -303,7 +299,7 @@ export default function Home({ v }) {
                         height="18"
                         viewBox="0 0 18 18"
                         fill="none"
-                        stroke="#6d6860"
+                        stroke="#6b5d51"
                         strokeWidth="1.600"
                         strokeLinecap="round"
                         aria-hidden="true"
@@ -318,7 +314,7 @@ export default function Home({ v }) {
                         height="18"
                         viewBox="0 0 18 18"
                         fill="none"
-                        stroke="#6d6860"
+                        stroke="#6b5d51"
                         strokeWidth="1.600"
                         aria-hidden="true"
                       >

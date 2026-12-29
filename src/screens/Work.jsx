@@ -26,10 +26,6 @@ export default function Work({ v }) {
       <div className="pl-grid">
         <div className="pl-main">
           <figure className="pl-hero">
-            <i />
-            <i />
-            <i />
-            <i />
             <span className="pl-tag">SCENE / {v.w.y}</span>
             <div className="pl-photo" style={{ backgroundImage: v.w.photo, backgroundPosition: v.w.pos }}>
               {v.w.noimg && (
@@ -125,8 +121,8 @@ export default function Work({ v }) {
           {v.wHas && (
             <MapBox v={v} className="mp pl-map wk-map">
               <svg viewBox={v.m.vb} preserveAspectRatio="xMidYMid slice" role="img" aria-label="촬영지 위치 지도">
-                <path d={KOREA_PATH} fill="#e3dfd6" />
-                <path d={KOREA_PATH_2} fill="#faf7f1" stroke="#c9c2b7" strokeWidth={v.m.sw} strokeLinejoin="round" />
+                <path d={KOREA_PATH} fill="#ddd2c5" />
+                <path d={KOREA_PATH_2} fill="#f8f1e8" stroke="#c6b8a9" strokeWidth={v.m.sw} strokeLinejoin="round" />
               </svg>
               {v.m.pins.map((n, idx) => (
                 <button

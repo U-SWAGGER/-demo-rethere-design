@@ -65,7 +65,7 @@ export default function Request({ v }) {
               <h2 className="h3">이렇게 찾아요</h2>
               <ol style={{ marginTop: '10px' }}>
                 <li className="lrow" style={{ minHeight: '76px', alignItems: 'flex-start', padding: '14px 0' }}>
-                  <span style={{ width: '24px', flex: 'none', fontWeight: '700', color: '#cf3425' }}>1</span>
+                  <span style={{ width: '24px', flex: 'none', fontWeight: '700', color: '#93492c' }}>1</span>
                   <span>
                     <strong style={{ display: 'block', fontWeight: '700' }}>요청을 모아요</strong>
                     <span className="sub" style={{ fontSize: '15px' }}>
@@ -74,7 +74,7 @@ export default function Request({ v }) {
                   </span>
                 </li>
                 <li className="lrow" style={{ minHeight: '76px', alignItems: 'flex-start', padding: '14px 0' }}>
-                  <span style={{ width: '24px', flex: 'none', fontWeight: '700', color: '#cf3425' }}>2</span>
+                  <span style={{ width: '24px', flex: 'none', fontWeight: '700', color: '#93492c' }}>2</span>
                   <span>
                     <strong style={{ display: 'block', fontWeight: '700' }}>후보를 찾아요</strong>
                     <span className="sub" style={{ fontSize: '15px' }}>
@@ -83,7 +83,7 @@ export default function Request({ v }) {
                   </span>
                 </li>
                 <li className="lrow" style={{ minHeight: '76px', alignItems: 'flex-start', padding: '14px 0' }}>
-                  <span style={{ width: '24px', flex: 'none', fontWeight: '700', color: '#cf3425' }}>3</span>
+                  <span style={{ width: '24px', flex: 'none', fontWeight: '700', color: '#93492c' }}>3</span>
                   <span>
                     <strong style={{ display: 'block', fontWeight: '700' }}>사람이 확인해요</strong>
                     <span className="sub" style={{ fontSize: '15px' }}>
@@ -92,7 +92,7 @@ export default function Request({ v }) {
                   </span>
                 </li>
                 <li className="lrow" style={{ minHeight: '76px', alignItems: 'flex-start', padding: '14px 0' }}>
-                  <span style={{ width: '24px', flex: 'none', fontWeight: '700', color: '#cf3425' }}>4</span>
+                  <span style={{ width: '24px', flex: 'none', fontWeight: '700', color: '#93492c' }}>4</span>
                   <span>
                     <strong style={{ display: 'block', fontWeight: '700' }}>지도에 올려요</strong>
                     <span className="sub" style={{ fontSize: '15px' }}>

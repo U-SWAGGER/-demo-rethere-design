@@ -190,7 +190,7 @@ export default function Dialogs({ v }) {
                 </svg>
               </button>
             </div>
-            <div style={{ padding: '14px 0', borderTop: '1px solid #d9d2c6', display: 'flex', gap: '14px' }}>
+            <div style={{ padding: '14px 0', borderTop: '1px solid #d8ccbf', display: 'flex', gap: '14px' }}>
               <span style={{ flex: 'none', width: '24px', paddingTop: '2px' }}>
                 <svg
                   width="24"
@@ -203,12 +203,12 @@ export default function Dialogs({ v }) {
                   <g transform="translate(0 -1.500)">
                     <path
                       d="M3.100 4.100H20.900A1.100 1.100 0 0 1 22 5.200V8.200H2V5.200A1.100 1.100 0 0 1 3.100 4.100Z"
-                      fill="#cf3425"
+                      fill="#93492c"
                     />
-                    <path d="M7.700 4.100H11L8.900 8.200H5.600ZM14.700 4.100H18L15.900 8.200H12.600Z" fill="#f0d5ce" />
+                    <path d="M7.700 4.100H11L8.900 8.200H5.600ZM14.700 4.100H18L15.900 8.200H12.600Z" fill="#e8d3c4" />
                     <path
                       d="M2 9H22V20.200A2.800 2.800 0 0 1 19.200 23H4.800A2.800 2.800 0 0 1 2 20.200Z"
-                      fill="#ad2a1d"
+                      fill="#74361f"
                     />
                     <path
                       d="M8.300 15.900 10.900 18.400 15.700 13.300"
@@ -227,7 +227,7 @@ export default function Dialogs({ v }) {
                 </p>
               </div>
             </div>
-            <div style={{ padding: '14px 0', borderTop: '1px solid #d9d2c6', display: 'flex', gap: '14px' }}>
+            <div style={{ padding: '14px 0', borderTop: '1px solid #d8ccbf', display: 'flex', gap: '14px' }}>
               <span style={{ flex: 'none', width: '24px', paddingTop: '2px' }}>
                 <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
                   <circle cx="9" cy="9" r="8.500" fill="#309543" />
@@ -248,14 +248,14 @@ export default function Dialogs({ v }) {
                 </p>
               </div>
             </div>
-            <div style={{ padding: '14px 0', borderTop: '1px solid #d9d2c6', display: 'flex', gap: '14px' }}>
+            <div style={{ padding: '14px 0', borderTop: '1px solid #d8ccbf', display: 'flex', gap: '14px' }}>
               <span style={{ flex: 'none', width: '24px', paddingTop: '2px' }}>
                 <svg
                   width="18"
                   height="18"
                   viewBox="0 0 18 18"
                   fill="none"
-                  stroke="#6d6860"
+                  stroke="#6b5d51"
                   strokeWidth="1.600"
                   aria-hidden="true"
                 >
@@ -269,14 +269,14 @@ export default function Dialogs({ v }) {
                 </p>
               </div>
             </div>
-            <div style={{ padding: '14px 0', borderTop: '1px solid #d9d2c6', display: 'flex', gap: '14px' }}>
+            <div style={{ padding: '14px 0', borderTop: '1px solid #d8ccbf', display: 'flex', gap: '14px' }}>
               <span style={{ flex: 'none', width: '24px', paddingTop: '2px' }}>
                 <svg
                   width="18"
                   height="18"
                   viewBox="0 0 18 18"
                   fill="none"
-                  stroke="#6d6860"
+                  stroke="#6b5d51"
                   strokeWidth="1.600"
                   strokeLinecap="round"
                   aria-hidden="true"
@@ -292,14 +292,14 @@ export default function Dialogs({ v }) {
                 </p>
               </div>
             </div>
-            <div style={{ padding: '14px 0', borderTop: '1px solid #d9d2c6', display: 'flex', gap: '14px' }}>
+            <div style={{ padding: '14px 0', borderTop: '1px solid #d8ccbf', display: 'flex', gap: '14px' }}>
               <span style={{ flex: 'none', width: '24px', paddingTop: '2px' }}>
                 <svg
                   width="18"
                   height="18"
                   viewBox="0 0 18 18"
                   fill="none"
-                  stroke="#6d6860"
+                  stroke="#6b5d51"
                   strokeWidth="1.600"
                   strokeLinecap="round"
                   aria-hidden="true"
@@ -440,7 +440,7 @@ export default function Dialogs({ v }) {
             <a href="#rt" className="txt" style={{ margin: '6px 0 10px', fontSize: '15px' }} onClick={v.shView}>
               받은 사람에게 보이는 화면
             </a>
-            <div className="lrow" style={{ borderTop: '1px solid #d9d2c6' }}>
+            <div className="lrow" style={{ borderTop: '1px solid #d8ccbf' }}>
               <span style={{ flex: '1' }}>링크 대신 그림으로 보내기</span>
               <button
                 className="btn sec2"
@@ -585,7 +585,7 @@ export default function Dialogs({ v }) {
                 </div>
               ))}
               <p className="logo" style={{ marginTop: '18px', fontSize: '18px', lineHeight: '1.4' }}>
-                Re:There
+                RE:THERE
               </p>
             </div>
             <button className="btn pri" style={{ width: '100%', marginTop: '16px' }} onClick={v.imSave}>
@@ -747,7 +747,7 @@ export default function Dialogs({ v }) {
               <button
                 key={idx}
                 className="agr"
-                style={{ width: '100%', borderTop: '1px solid #d9d2c6' }}
+                style={{ width: '100%', borderTop: '1px solid #d8ccbf' }}
                 role="checkbox"
                 aria-checked={l.on}
                 onClick={l.tap}

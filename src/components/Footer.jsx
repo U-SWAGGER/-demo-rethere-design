@@ -1,3 +1,5 @@
+import Logo from './Logo.jsx';
+
 // 꼬리말
 export default function Footer({ v }) {
   if (!v.notMap) return null;
@@ -6,19 +8,7 @@ export default function Footer({ v }) {
       <div className="wrap">
         <div className="in">
           <span className="logo">
-            Re:There
-            <svg
-              className="pl-back"
-              width="30"
-              height="30"
-              viewBox="0 0 32 32"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="3.200"
-              aria-hidden="true"
-            >
-              <path d="M12 5 4 13l8 8M5 13h14c6 0 9 4 9 11" />
-            </svg>
+            <Logo />
           </span>
           {!v.r_place && (
             <nav aria-label="안내">

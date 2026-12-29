@@ -1,3 +1,5 @@
+import Logo from './Logo.jsx';
+
 // 머리말. 운영 화면은 다른 머리말을 쓴다
 export default function Header({ v }) {
   const map = (
@@ -13,10 +15,10 @@ export default function Header({ v }) {
   return (
     <>
       {v.r_admin && (
-        <header className="hdr" data-on="true">
+        <header className="hdr" data-on={v.scr}>
           <div className="wrap">
             <a href="#rt" className="logo" onClick={v.go_home}>
-              Re:There
+              <Logo />
             </a>
             <strong style={{ fontWeight: '600' }}>운영</strong>
             <span className="sub" style={{ marginLeft: 'auto' }}>
@@ -28,20 +30,7 @@ export default function Header({ v }) {
       <header className="hdr" data-on={v.scr} data-ad={v.isAd}>
         <div className="wrap">
           <a href="#rt" className="logo" onClick={v.go_home} aria-label="Re:There 다시 그곳에. 첫 화면">
-            Re:There
-            <svg
-              className="pl-back"
-              width="30"
-              height="30"
-              viewBox="0 0 32 32"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="3.200"
-              aria-hidden="true"
-            >
-              <path d="M12 5 4 13l8 8M5 13h14c6 0 9 4 9 11" />
-            </svg>
-            <span>장면 채집소</span>
+            <Logo />
           </a>
           <nav className="nav" aria-label="주 메뉴">
             {works}
@@ -75,7 +64,7 @@ export default function Header({ v }) {
                 className={v.r_place ? 'ib bel off' : 'ib bel'}
                 onClick={v.go_noti}
                 aria-label={v.bellL}
-                style={{ color: '#211e1c' }}
+                style={{ color: '#2a231e' }}
               >
                 <svg
                   width="21"

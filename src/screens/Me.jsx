@@ -99,7 +99,7 @@ export default function Me({ v }) {
             </div>
           </section>
         </div>
-        <button className="txt" style={{ marginTop: '28px', fontSize: '15px', color: '#6d6860' }} onClick={v.openQuit}>
+        <button className="txt" style={{ marginTop: '28px', fontSize: '15px', color: '#6b5d51' }} onClick={v.openQuit}>
           회원 탈퇴
         </button>
       </section>

@@ -71,7 +71,7 @@ export default function Review({ v }) {
                       <path
                         d="M12 3.200 14.700 8.900 20.900 9.700 16.400 14 17.500 20.200 12 17.200 6.500 20.200 7.600 14 3.100 9.700 9.300 8.900Z"
                         fill="currentColor"
-                        stroke="#cf3425"
+                        stroke="#93492c"
                         strokeWidth="1.400"
                         strokeLinejoin="round"
                       />
@@ -152,7 +152,7 @@ export default function Review({ v }) {
                       width: '104px',
                       height: '78px',
                       borderRadius: '10px',
-                      background: '#e8e1d5',
+                      background: '#e5d9cc',
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'center',
@@ -237,7 +237,7 @@ export default function Review({ v }) {
                       height="18"
                       viewBox="0 0 18 18"
                       fill="none"
-                      stroke="#6d6860"
+                      stroke="#6b5d51"
                       strokeWidth="1.600"
                       strokeLinecap="round"
                       aria-hidden="true"
@@ -252,7 +252,7 @@ export default function Review({ v }) {
                       height="18"
                       viewBox="0 0 18 18"
                       fill="none"
-                      stroke="#6d6860"
+                      stroke="#6b5d51"
                       strokeWidth="1.600"
                       aria-hidden="true"
                     >

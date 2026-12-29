@@ -163,8 +163,6 @@ export default class Site extends Component {
       wp: 0,
       ps: 'all',
       rg: '전체',
-      hr: '전체',
-      ho: false,
       mq: '',
       ms: 'all',
       mr: '',
@@ -405,7 +403,7 @@ export default class Site extends Component {
       wait: p.s === 'wait',
       stT: ST[p.s],
       when: agoT(p),
-      gray: p.s === 'gone' ? 'grayscale(1)' : 'none',
+      gray: p.s === 'gone' ? 'grayscale(1)' : 'var(--tone)',
       proof: !!p.proofs,
       lead: p.ep || p.kind,
       saved: on,
@@ -417,7 +415,7 @@ export default class Site extends Component {
         this.say(on ? '저장한 곳에서 뺐어요' : '저장한 곳에 담았어요');
       }),
       cur,
-      curBg: cur ? '#e8e1d5' : 'transparent',
+      curBg: cur ? '#e5d9cc' : 'transparent',
       pick: () => this.setState({ pk: p.id, z: 1 }),
       over: () => S.pk !== p.id && this.setState({ pk: p.id }),
     };
@@ -493,8 +491,8 @@ export default class Site extends Component {
           top: (((o.y - vy) / hh) * 100).toFixed(2) + '%',
           tf: 'translate(' + (AT[o.k] || '-50%, -50%') + ')',
           z: on ? 3 : 2,
-          bg: on ? '#cf3425' : '#FFFFFF',
-          fg: on ? '#FFFFFF' : '#211e1c',
+          bg: on ? '#93492c' : '#FFFFFF',
+          fg: on ? '#FFFFFF' : '#2a231e',
           lab: o.k + ' 촬영지 ' + o.m.length + '곳',
           pick: () => {
             const i = o.m.findIndex((p) => p.id === S.pk);
@@ -665,7 +663,6 @@ export default class Site extends Component {
       })),
     });
     if (S.r === 'home') {
-      const reg = PLACES.filter((p) => (S.hr === '전체' || p.do === S.hr) && (!S.ho || p.s === 'ok') && p.img);
       Object.assign(O, {
         b1: W(byT('라디오 스타')),
         b2: W(byT('도깨비')),
@@ -674,7 +671,6 @@ export default class Site extends Component {
         now3: ['saejae', 'baekbin', 'hanbyeok'].map((i) => P(byId(i))),
         topW: WORKS.slice(0, 5).map(W),
         allW: WORKS.length,
-        feat: P(byId('saejae')),
         featW: byId('saejae')
           .works.slice(0, 4)
           .map((t) => ({ ...W(byT(t)), proof: byId('saejae').proofs.includes(t) })),
@@ -683,21 +679,11 @@ export default class Site extends Component {
         tn_: P(byId('dabang')),
         tnY: byId('dabang').then[0],
         tnT: byId('dabang').then[1],
-        regs: ['전체', ...REGION].map((r) => {
-          const n = PLACES.filter((p) => r === '전체' || p.do === r).length;
-          return {
-            ...this.chip(S.hr === r, r, set({ hr: r }), n),
-            fg: S.hr === r ? '#cf3425' : '#6d6860',
-            w: S.hr === r ? 700 : 500,
-            bd: S.hr === r ? '#cf3425' : 'transparent',
-          };
-        }),
-        ho: S.ho,
-        togHo: set({ ho: !S.ho }),
-        regL: reg.slice(0, 6).map(P),
-        regNone: !reg.length,
-        regMap: this.go('map', '', { mr: S.hr === '전체' ? '' : S.hr, ms: S.ho ? 'ok' : 'all', mq: '', pk: '' }),
-        regReset: set({ hr: '전체', ho: false }),
+        // 랜딩: 필름 세 칸(film.webp에 그려진 순서), 많이 찾는 작품, 인기 촬영지, 기록장 사진
+        ldF: ['도깨비', '나의 아저씨', '스물다섯 스물하나'].map((t) => W(byT(t))),
+        ldW: ['도깨비', '나의 아저씨', '태조 왕건', '라디오 스타', '우리들의 블루스'].map((t) => W(byT(t))),
+        ldP: ['dabang', 'baekbin', 'jumunjin'].map((i) => P(byId(i))),
+        ldJ: P(byId('seondol')),
       });
     }
     // 작품 목록
@@ -1000,8 +986,8 @@ export default class Site extends Component {
           ['trip', '여행 일정', S.trips.length],
         ].map(([i, t, n]) => ({
           ...this.chip(S.tab === i, t, set({ tab: i }), n),
-          ln: S.tab === i ? '#cf3425' : 'transparent',
-          fg: S.tab === i ? '#cf3425' : '#6d6860',
+          ln: S.tab === i ? '#93492c' : 'transparent',
+          fg: S.tab === i ? '#93492c' : '#6b5d51',
         })),
         t_been: S.tab === 'been',
         t_save: S.tab === 'save',
@@ -1088,7 +1074,7 @@ export default class Site extends Component {
           n,
           on: S.rs === n,
           l: '5점 중 ' + n + '점',
-          c: n <= S.rs ? '#cf3425' : '#fff',
+          c: n <= S.rs ? '#93492c' : '#fff',
           pick: set({ rs: n }),
         })),
         rsT: S.rs ? S.rs + '점' : '',
@@ -1435,8 +1421,8 @@ export default class Site extends Component {
             ['log', '기록'],
           ].map(([i, l]) => ({
             ...this.chip(S.tt === i, l, i === 'log' ? this.go('log', t.t) : set({ tt: i })),
-            ln: S.tt === i ? '#cf3425' : 'transparent',
-            fg: S.tt === i ? '#cf3425' : '#6d6860',
+            ln: S.tt === i ? '#93492c' : 'transparent',
+            fg: S.tt === i ? '#93492c' : '#6b5d51',
           })),
           tt_plan: S.tt === 'plan',
           tt_cost: S.tt === 'cost',
@@ -1804,15 +1790,15 @@ export default class Site extends Component {
           ['rep', '신고'],
         ].map(([i, l]) => ({
           ...this.chip(T === i, l, set({ adt: i, adk: '', afx: '', ac: '' }), S.aq[i].length),
-          ln: T === i ? '#cf3425' : 'transparent',
-          fg: T === i ? '#cf3425' : '#6d6860',
+          ln: T === i ? '#93492c' : 'transparent',
+          fg: T === i ? '#93492c' : '#6b5d51',
         })),
         adHas: !!a,
         adNone: !a,
         adL: Q.map((x) => ({
           ...x,
           on: x === a,
-          bg: x === a ? '#e8e1d5' : 'transparent',
+          bg: x === a ? '#e5d9cc' : 'transparent',
           pick: set({ adk: x.t, afx: '', ac: '' }),
         })),
         ad: a
@@ -2014,7 +2000,7 @@ export default class Site extends Component {
           ...o,
           on: o.k ? 'true' : 'false',
           deco: o.k ? 'line-through' : 'none',
-          fg: o.k ? '#6d6860' : '#211e1c',
+          fg: o.k ? '#6b5d51' : '#2a231e',
           dL: o.t + ' 지우기',
           by: o.w + ' 님이 적음',
           tap: () => setN(NO.map((y) => (y === o ? { ...o, k: !o.k } : y))),
@@ -2349,7 +2335,7 @@ export default class Site extends Component {
           s: x.do + ' ' + x.gu,
           d: ST[x.s],
           on: x === p,
-          bg: x === p ? '#e8e1d5' : 'transparent',
+          bg: x === p ? '#e5d9cc' : 'transparent',
           pick: set({ aeid: x.id, aef: null }),
         })),
         ae: {
@@ -2401,8 +2387,8 @@ export default class Site extends Component {
         ...O.adT,
         {
           ...this.chip(on, '장소 자료', set({ adt: 'edit', aef: null }), PLACES.length),
-          ln: on ? '#cf3425' : 'transparent',
-          fg: on ? '#cf3425' : '#6d6860',
+          ln: on ? '#93492c' : 'transparent',
+          fg: on ? '#93492c' : '#6b5d51',
         },
       ];
       if (on) {
@@ -2425,8 +2411,8 @@ export default class Site extends Component {
       c.height = H;
       const g = c.getContext('2d'),
         b = g.createLinearGradient(0, 0, 0, H);
-      b.addColorStop(0, '#e8e1d5');
-      b.addColorStop(1, '#f5f0e8');
+      b.addColorStop(0, '#e5d9cc');
+      b.addColorStop(1, '#f6efe7');
       g.fillStyle = b;
       g.fillRect(0, 0, W, H);
       const w = (s, x, y, f, k) => {
@@ -2435,14 +2421,14 @@ export default class Site extends Component {
           g.fillText(s, x, y, W - 160);
         },
         P = "'Pretendard Variable', Pretendard, sans-serif";
-      w(t.t, 80, 150, '700 68px ' + P, '#211e1c');
-      w(t.d, 80, 210, '400 34px ' + P, '#6d6860');
+      w(t.t, 80, 150, '700 68px ' + P, '#2a231e');
+      w(t.d, 80, 210, '400 34px ' + P, '#6b5d51');
       L.forEach((d, i) => {
         const y = 320 + i * 200;
-        w(d.label + '  ' + d.date, 80, y, '700 36px ' + P, '#211e1c');
-        w(d.p, 80, y + 58, '400 36px ' + P, '#211e1c');
+        w(d.label + '  ' + d.date, 80, y, '700 36px ' + P, '#2a231e');
+        w(d.p, 80, y + 58, '400 36px ' + P, '#2a231e');
       });
-      w('Re:There', 80, H - 64, "500 40px 'Noto Serif KR', serif", '#211e1c');
+      w('RE:THERE', 80, H - 64, "400 40px 'Abril Fatface', serif", '#2a231e');
       const a = document.createElement('a');
       a.download = t.t + '.png';
       a.href = c.toDataURL('image/png');

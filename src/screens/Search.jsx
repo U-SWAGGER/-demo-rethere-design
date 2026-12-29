@@ -10,7 +10,7 @@ export default function Search({ v }) {
         </h1>
         <div style={{ maxWidth: '720px' }}>
           <form className="sbox" role="search" onSubmit={v.submitQ}>
-            <span style={{ color: '#cf3425' }}>
+            <span style={{ color: '#93492c' }}>
               <svg
                 width="22"
                 height="22"
@@ -228,15 +228,15 @@ export default function Search({ v }) {
                               <g transform="translate(0 -1.500)">
                                 <path
                                   d="M3.100 4.100H20.900A1.100 1.100 0 0 1 22 5.200V8.200H2V5.200A1.100 1.100 0 0 1 3.100 4.100Z"
-                                  fill="#cf3425"
+                                  fill="#93492c"
                                 />
                                 <path
                                   d="M7.700 4.100H11L8.900 8.200H5.600ZM14.700 4.100H18L15.900 8.200H12.600Z"
-                                  fill="#f0d5ce"
+                                  fill="#e8d3c4"
                                 />
                                 <path
                                   d="M2 9H22V20.200A2.800 2.800 0 0 1 19.200 23H4.800A2.800 2.800 0 0 1 2 20.200Z"
-                                  fill="#ad2a1d"
+                                  fill="#74361f"
                                 />
                                 <path
                                   d="M8.300 15.900 10.900 18.400 15.700 13.300"
@@ -273,7 +273,7 @@ export default function Search({ v }) {
                                 height="18"
                                 viewBox="0 0 18 18"
                                 fill="none"
-                                stroke="#6d6860"
+                                stroke="#6b5d51"
                                 strokeWidth="1.600"
                                 strokeLinecap="round"
                                 aria-hidden="true"
@@ -288,7 +288,7 @@ export default function Search({ v }) {
                                 height="18"
                                 viewBox="0 0 18 18"
                                 fill="none"
-                                stroke="#6d6860"
+                                stroke="#6b5d51"
                                 strokeWidth="1.600"
                                 aria-hidden="true"
                               >

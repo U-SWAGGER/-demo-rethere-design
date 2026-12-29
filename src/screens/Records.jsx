@@ -27,7 +27,7 @@ export default function Records({ v }) {
                   <div style={{ marginBottom: '24px', display: 'flex', justifyContent: 'flex-end' }}>
                     <label htmlFor="rf" className="cap" style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                       작품
-                      <select id="rf" className="sel" style={{ color: '#211e1c' }} value={v.rf} onChange={v.setRf}>
+                      <select id="rf" className="sel" style={{ color: '#2a231e' }} value={v.rf} onChange={v.setRf}>
                         <option value="">전체</option>
                         {v.rws.map((o, idx) => (
                           <option key={idx} value={o}>
@@ -85,11 +85,11 @@ export default function Records({ v }) {
                 <aside className="stick">
                   <MapBox v={v} className="mp" style={{ aspectRatio: '1 / 1' }}>
                     <svg viewBox={v.m.vb} preserveAspectRatio="xMidYMid slice" role="img" aria-label="촬영지 위치 지도">
-                      <path d={KOREA_PATH} fill="#e3dfd6" />
+                      <path d={KOREA_PATH} fill="#ddd2c5" />
                       <path
                         d={KOREA_PATH_2}
-                        fill="#faf7f1"
-                        stroke="#c9c2b7"
+                        fill="#f8f1e8"
+                        stroke="#c6b8a9"
                         strokeWidth={v.m.sw}
                         strokeLinejoin="round"
                       />
@@ -224,15 +224,15 @@ export default function Records({ v }) {
                           <g transform="translate(0 -1.500)">
                             <path
                               d="M3.100 4.100H20.900A1.100 1.100 0 0 1 22 5.200V8.200H2V5.200A1.100 1.100 0 0 1 3.100 4.100Z"
-                              fill="#cf3425"
+                              fill="#93492c"
                             />
                             <path
                               d="M7.700 4.100H11L8.900 8.200H5.600ZM14.700 4.100H18L15.900 8.200H12.600Z"
-                              fill="#f0d5ce"
+                              fill="#e8d3c4"
                             />
                             <path
                               d="M2 9H22V20.200A2.800 2.800 0 0 1 19.200 23H4.800A2.800 2.800 0 0 1 2 20.200Z"
-                              fill="#ad2a1d"
+                              fill="#74361f"
                             />
                             <path
                               d="M8.300 15.900 10.900 18.400 15.700 13.300"
@@ -269,7 +269,7 @@ export default function Records({ v }) {
                             height="18"
                             viewBox="0 0 18 18"
                             fill="none"
-                            stroke="#6d6860"
+                            stroke="#6b5d51"
                             strokeWidth="1.600"
                             strokeLinecap="round"
                             aria-hidden="true"
@@ -284,7 +284,7 @@ export default function Records({ v }) {
                             height="18"
                             viewBox="0 0 18 18"
                             fill="none"
-                            stroke="#6d6860"
+                            stroke="#6b5d51"
                             strokeWidth="1.600"
                             aria-hidden="true"
                           >
@@ -346,7 +346,7 @@ export default function Records({ v }) {
                 key={idx}
                 style={{
                   padding: '24px 0',
-                  borderTop: '1px solid #d9d2c6',
+                  borderTop: '1px solid #d8ccbf',
                   display: 'grid',
                   gridTemplateColumns: 'repeat(auto-fit, minmax(min(260px, 100%), 1fr))',
                   gap: '16px 32px',

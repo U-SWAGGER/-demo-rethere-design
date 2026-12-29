@@ -10,7 +10,7 @@ export default function MapView({ v }) {
       </h1>
       <div className="mapg">
         <div className="mlist" data-v={v.mv}>
-          <div style={{ padding: '20px 20px 14px', borderBottom: '1px solid #d9d2c6' }}>
+          <div style={{ padding: '20px 20px 14px', borderBottom: '1px solid #d8ccbf' }}>
             <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0,1fr) 104px', gap: '8px' }}>
               <input
                 className="fld"
@@ -106,7 +106,7 @@ export default function MapView({ v }) {
                           height="18"
                           viewBox="0 0 18 18"
                           fill="none"
-                          stroke="#6d6860"
+                          stroke="#6b5d51"
                           strokeWidth="1.600"
                           strokeLinecap="round"
                           aria-hidden="true"
@@ -121,7 +121,7 @@ export default function MapView({ v }) {
                           height="18"
                           viewBox="0 0 18 18"
                           fill="none"
-                          stroke="#6d6860"
+                          stroke="#6b5d51"
                           strokeWidth="1.600"
                           aria-hidden="true"
                         >
@@ -155,8 +155,8 @@ export default function MapView({ v }) {
         </div>
         <MapBox v={v} className="mp mm" data-v={v.mv} style={{ height: '100%', borderRadius: '0' }}>
           <svg viewBox={v.m.vb} preserveAspectRatio="xMidYMid slice" role="img" aria-label="촬영지 위치 지도">
-            <path d={KOREA_PATH} fill="#e3dfd6" />
-            <path d={KOREA_PATH_2} fill="#faf7f1" stroke="#c9c2b7" strokeWidth={v.m.sw} strokeLinejoin="round" />
+            <path d={KOREA_PATH} fill="#ddd2c5" />
+            <path d={KOREA_PATH_2} fill="#f8f1e8" stroke="#c6b8a9" strokeWidth={v.m.sw} strokeLinejoin="round" />
           </svg>
           {v.m.pins.map((n, idx) => (
             <button
@@ -247,7 +247,7 @@ export default function MapView({ v }) {
                           height="18"
                           viewBox="0 0 18 18"
                           fill="none"
-                          stroke="#6d6860"
+                          stroke="#6b5d51"
                           strokeWidth="1.600"
                           strokeLinecap="round"
                           aria-hidden="true"
@@ -262,7 +262,7 @@ export default function MapView({ v }) {
                           height="18"
                           viewBox="0 0 18 18"
                           fill="none"
-                          stroke="#6d6860"
+                          stroke="#6b5d51"
                           strokeWidth="1.600"
                           aria-hidden="true"
                         >

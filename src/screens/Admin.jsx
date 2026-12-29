@@ -88,7 +88,7 @@ export default function Admin({ v }) {
               )}
               {v.ad_chg && (
                 <>
-                  <dl className="dl" style={{ borderTop: '1px solid #d9d2c6' }}>
+                  <dl className="dl" style={{ borderTop: '1px solid #d8ccbf' }}>
                     <dt>지금 상태</dt>
                     <dd>{v.ad.now}</dd>
                     <dt>들어온 응답</dt>

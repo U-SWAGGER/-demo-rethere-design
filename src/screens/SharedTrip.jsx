@@ -71,7 +71,7 @@ export default function SharedTrip({ v }) {
                                         height="18"
                                         viewBox="0 0 18 18"
                                         fill="none"
-                                        stroke="#6d6860"
+                                        stroke="#6b5d51"
                                         strokeWidth="1.600"
                                         strokeLinecap="round"
                                         aria-hidden="true"
@@ -86,7 +86,7 @@ export default function SharedTrip({ v }) {
                                         height="18"
                                         viewBox="0 0 18 18"
                                         fill="none"
-                                        stroke="#6d6860"
+                                        stroke="#6b5d51"
                                         strokeWidth="1.600"
                                         aria-hidden="true"
                                       >
@@ -132,7 +132,7 @@ export default function SharedTrip({ v }) {
                   <polyline
                     points={v.rm.pts}
                     fill="none"
-                    stroke="#cf3425"
+                    stroke="#93492c"
                     strokeWidth="2"
                     strokeDasharray="6 6"
                     vectorEffect="non-scaling-stroke"

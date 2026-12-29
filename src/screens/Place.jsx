@@ -67,10 +67,6 @@ export default function Place({ v }) {
       <div className="pl-grid">
         <div className="pl-main">
           <figure className="pl-hero">
-            <i />
-            <i />
-            <i />
-            <i />
             <span className="pl-tag">PLACE / NOW</span>
             <div
               className="pl-photo"
@@ -97,7 +93,7 @@ export default function Place({ v }) {
                       <path
                         d="M3 3 30 14.500 19.500 18.500 28 28.500 22.500 33 14.500 22.500 8.500 30Z"
                         fill="#fff"
-                        stroke="#d93a2a"
+                        stroke="#93492c"
                         strokeWidth="2"
                         strokeLinejoin="round"
                       />
@@ -307,8 +303,8 @@ export default function Place({ v }) {
                   style={{ backgroundImage: v.mapBg, transform: `scale(${Math.max(1, v.z)})` }}
                 />
                 <svg className="pl-pin" width="42" height="62" viewBox="0 0 42 62" aria-hidden="true">
-                  <ellipse cx="21" cy="55" rx="15" ry="6" fill="#8d8a80" opacity=".45" />
-                  <path d="M21 55C17 43 2 34 2 20.500a19 19 0 0 1 38 0C40 34 25 43 21 55Z" fill="#d5301f" />
+                  <ellipse cx="21" cy="55" rx="15" ry="6" fill="#8a7a6b" opacity=".45" />
+                  <path d="M21 55C17 43 2 34 2 20.500a19 19 0 0 1 38 0C40 34 25 43 21 55Z" fill="#93492c" />
                   <path
                     d="m17.500 13.500-6 5.500 6 5.500M12 19h10.500c4 0 6.500 2.500 6.500 7"
                     fill="none"
@@ -320,8 +316,8 @@ export default function Place({ v }) {
             ) : (
               <>
                 <svg viewBox={v.m.vb} preserveAspectRatio="xMidYMid slice" role="img" aria-label="촬영지 위치 지도">
-                  <path d={KOREA_PATH} fill="#e3dfd6" />
-                  <path d={KOREA_PATH_2} fill="#faf7f1" stroke="#c9c2b7" strokeWidth={v.m.sw} strokeLinejoin="round" />
+                  <path d={KOREA_PATH} fill="#ddd2c5" />
+                  <path d={KOREA_PATH_2} fill="#f8f1e8" stroke="#c6b8a9" strokeWidth={v.m.sw} strokeLinejoin="round" />
                 </svg>
                 {v.m.pins.map((n, idx) => (
                   <button
