@@ -1,45 +1,37 @@
-// 모두 현장 사진이 들어갈 자리의 그림이다
-import sea from '../assets/sea.jpg';
-import crossing from '../assets/crossing.jpg';
-import tunnel from '../assets/tunnel.jpg';
-import gapado from '../assets/gapado.jpg';
-import village from '../assets/village.jpg';
-import jetty from '../assets/jetty.jpg';
-import saejae from '../assets/saejae.jpg';
-import dabang from '../assets/dabang.jpg';
-import observatory from '../assets/observatory.jpg';
-import seondol from '../assets/seondol.jpg';
-import cheongnyeongpo from '../assets/cheongnyeongpo.jpg';
-import gone from '../assets/gone.jpg';
-// 장소 상세 시안 이미지에서 잘라 낸 예시 사진. 원본 사진이 생기면 바꾼다
-import dabangFront from '../assets/dabang-front.webp';
-import dabangStreet from '../assets/dabang-street.webp';
-import dabangRoom from '../assets/dabang-room.webp';
-import dabangMap from '../assets/dabang-map.webp';
-import cheongPhoto from '../assets/cheong-photo.webp';
-import byeolPhoto from '../assets/byeol-photo.webp';
-import seondolPhoto from '../assets/seondol-photo.webp';
-
-const url = (src) => `url(${src})`;
-
-export const IM = {
-  sea: url(sea),
-  cross: url(crossing),
-  tunnel: url(tunnel),
-  gapa: url(gapado),
-  vill: url(village),
-  jetty: url(jetty),
-  saejae: url(saejae),
-  dabang: url(dabang),
-  byeol: url(observatory),
-  seondol: url(seondol),
-  cheong: url(cheongnyeongpo),
-  gone: url(gone),
-  dabangFront: url(dabangFront),
-  dabangStreet: url(dabangStreet),
-  dabangRoom: url(dabangRoom),
-  dabangMap: url(dabangMap),
-  cheongPhoto: url(cheongPhoto),
-  byeolPhoto: url(byeolPhoto),
-  seondolPhoto: url(seondolPhoto),
-};
+// 그림은 모두 여기서 이름으로 가져다 쓴다
+export { default as blossomBench } from '../assets/blossom-bench.jpg';
+export { default as blossomRoad } from '../assets/blossom-road.jpg';
+export { default as camera } from '../assets/camera.jpg';
+export { default as cameraBand } from '../assets/camera-band.jpg';
+export { default as cityNight } from '../assets/city-night.jpg';
+export { default as citySketch } from '../assets/city-sketch.webp';
+export { default as cityTower } from '../assets/city-tower.jpg';
+export { default as coastA } from '../assets/coast-a.jpg';
+export { default as coastB } from '../assets/coast-b.jpg';
+export { default as concreteHouse } from '../assets/concrete-house.jpg';
+export { default as coverGoblin } from '../assets/cover-goblin.jpg';
+export { default as coverReply1994 } from '../assets/cover-reply-1994.jpg';
+export { default as coverSunshine } from '../assets/cover-sunshine.jpg';
+export { default as filmBand } from '../assets/film-band.jpg';
+export { default as filmDusk } from '../assets/film-dusk.png';
+export { default as filmReel } from '../assets/film-reel.webp';
+export { default as filmSepia } from '../assets/film-sepia.jpg';
+export { default as filmShadow } from '../assets/film-shadow.jpg';
+export { default as forest } from '../assets/forest.jpg';
+export { default as glassHouse } from '../assets/glass-house.jpg';
+export { default as greenField } from '../assets/green-field.jpg';
+export { default as hanok } from '../assets/hanok.jpg';
+export { default as hill } from '../assets/hill.jpg';
+export { default as lake } from '../assets/lake.jpg';
+export { default as leafLeft } from '../assets/leaf-left.webp';
+export { default as leafPale } from '../assets/leaf-pale.webp';
+export { default as leafRight } from '../assets/leaf-right.webp';
+export { default as meadow } from '../assets/meadow.jpg';
+export { default as mountain } from '../assets/mountain.jpg';
+export { default as nightStreet } from '../assets/night-street.jpg';
+export { default as pier } from '../assets/pier.jpg';
+export { default as postmark } from '../assets/postmark.jpg';
+export { default as reelDisc } from '../assets/reel-disc.webp';
+export { default as seaRock } from '../assets/sea-rock.jpg';
+export { default as towerDusk } from '../assets/tower-dusk.jpg';
+export { default as towerSmall } from '../assets/tower-small.jpg';
