@@ -1,0 +1,45 @@
+/* 팜플렛, 엽서, 디자인 시스템에서만 쓰는 글꼴 */
+@font-face {
+  font-family: 'Gowun Batang';
+  font-weight: 400;
+  font-display: swap;
+  src: url('../assets/fonts/gowun-batang-400.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Gowun Batang';
+  font-weight: 700;
+  font-display: swap;
+  src: url('../assets/fonts/gowun-batang-700.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Gowun Batang';
+  font-weight: 400;
+  font-display: swap;
+  src: url('../assets/fonts/gowun-batang-latin-400.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+2000-206F;
+}
+@font-face {
+  font-family: 'Gowun Batang';
+  font-weight: 700;
+  font-display: swap;
+  src: url('../assets/fonts/gowun-batang-latin-700.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+2000-206F;
+}
+@font-face {
+  font-family: 'Year Bold';
+  font-weight: 700;
+  font-display: swap;
+  src: url('../assets/fonts/year-bold.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Nanum Pen Script';
+  font-weight: 400;
+  font-display: swap;
+  src: url('../assets/fonts/nanum-pen-script.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'DM Serif Display';
+  font-weight: 400;
+  font-display: swap;
+  src: url('../assets/fonts/dm-serif-display.woff2') format('woff2');
+}
